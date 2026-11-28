@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(rotors_motor_model LANGUAGES CXX)
+
+add_library(rotors_motor_model motor_model.cpp)
+add_library(rotors::motor_model ALIAS rotors_motor_model)
+target_compile_features(rotors_motor_model PUBLIC cxx_std_17)
+target_include_directories(rotors_motor_model PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
+
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+  include(CTest)
+  if(BUILD_TESTING)
+    add_executable(rotors_motor_model_test tests/motor_model_test.cpp)
+    target_link_libraries(rotors_motor_model_test PRIVATE rotors::motor_model)
+    add_test(NAME rotors_motor_model COMMAND rotors_motor_model_test)
+  endif()
+endif()

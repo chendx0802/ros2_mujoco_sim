@@ -1,0 +1,13 @@
+# 模型配置文件路径，可用相对于本文件的路径，也可用绝对路径。
+model_config: config/nehex_new.yaml
+
+# ROS 仿真启动时是否打开窗口。设为 false 时无窗口运行。
+viewer: true
+
+# ROS 话题发布频率，单位 Hz。频率上限由 MuJoCo 物理步长决定。
+publish_rate: 100.0       # 仿真状态、关节状态和已配置的 site 位姿
+imu_publish_rate: 500.0   # IMU 和 SITL 同步反馈
+
+# 指令订阅话题留空时，接收桥接发布到 /robot_sim/actuator_cmd 的指令。
+ros_topics:
+  actuator_cmd: ""

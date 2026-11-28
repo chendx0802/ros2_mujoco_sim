@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MuJoCo 配置台</title>
+  <meta name="description" content="RotorS MuJoCo 的本地模型与仿真参数配置台">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div>MuJoCo 配置台<small>RotorS MuJoCo</small></div></div>
+    <div class="top-actions"><span id="connection" class="connection">正在读取工程</span><button id="reload" class="button quiet" type="button">重新读取</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <nav aria-label="配置页面">
+        <button class="nav-item active" data-tab="simulation" type="button"><span class="nav-icon tune" aria-hidden="true"></span>仿真设置</button>
+        <button class="nav-item" data-tab="model" type="button"><span class="nav-icon layers" aria-hidden="true"></span>机型参数</button>
+        <button class="nav-item" data-tab="import" type="button"><span class="nav-icon upload" aria-hidden="true"></span>导入模型</button>
+      </nav>
+      <div class="side-info">
+        <span>启动机型</span>
+        <strong id="active-model">—</strong>
+        <code id="side-config">model.yaml</code>
+      </div>
+    </aside>
+    <main id="main">
+      <div id="error" class="notice danger" role="alert" hidden></div>
+      <div id="simulation" class="page">
+        <div class="page-heading">
+          <div><h1>仿真设置</h1><p>选择启动机型，设置仿真窗口、发布频率和指令话题。</p></div>
+          <code class="path-label">model.yaml</code>
+        </div>
+        <div id="general"></div>
+      </div>
+      <div id="model" class="page" hidden>
+        <div class="page-heading">
+          <div><h1>机型参数</h1><p>编辑模型的通道映射、动力参数和反馈坐标点。</p></div>
+          <code id="model-path" class="path-label"></code>
+        </div>
+        <div id="vehicle"></div>
+      </div>
+      <div id="import" class="page" hidden>
+        <div class="page-heading">
+          <div><h1>导入模型</h1><p>上传 Onshape 导出的 ZIP，核对资源后配置新机型。</p></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h2>模型压缩包</h2><span class="muted">UTF-8</span></div>
+          <div id="drop" class="drop">
+            <span class="drop-mark" aria-hidden="true">⇧</span>
+            <strong>拖放 ZIP 到此处</strong>
+            <p>将场景 XML、机器人 XML 和资产文件放在同一个 ZIP 中。</p>
+            <button id="choose" class="button" type="button">选择 ZIP</button>
+            <input id="archive" type="file" accept=".zip,application/zip" hidden>
+          </div>
+          <div id="import-result"></div>
+        </div>
+      </div>
+      <div class="footer" id="footer">
+        <span id="save-status" role="status">正在读取配置…</span>
+        <button class="button primary" type="button" id="save" disabled>保存配置</button>
+      </div>
+    </main>
+  </div>
+  <dialog id="motor-dialog">
+    <div class="panel-head"><h2>单桨参数</h2><button id="close-motor" class="button quiet" type="button">关闭</button></div>
+    <p class="dialog-copy">留空时继承机型默认值。</p>
+    <div id="motor-detail" class="fields dialog-fields"></div>
+  </dialog>
+</body>
+</html>

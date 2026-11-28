@@ -1,0 +1,44 @@
+scene: ../model/nchex/scene.xml
+body: nchex # MJCF 的机身参考 site 名称，由 Onshape 的 frame_nchex 导出
+
+# 导出 frame_ee 得到 site ee 后，可去掉 [] 并启用所需条目。
+# ROS_name 是 ROS 话题中的名称，例如 arm_tip 对应 /robot_sim/frames/arm_tip/pose。
+# site 是 MJCF 里 <site name="..."> 的名称，发布该 site 的世界系位姿。
+frames: []
+  # - {ROS_name: arm_tip, site: ee}
+
+velocity_gain: 1.0
+motor_defaults:
+  max_rot_velocity_rad_s: 8380.0   #转速上限
+  motor_constant: 8.54858e-6       # 推力系数k_f    (T=k_f\omega^2\)
+  moment_constant: 0.016           # 反扭矩与推力的比例
+  time_constant_up_s: 0.0125       # s  升速的电机 延时
+  time_constant_down_s: 0.025      # s  降低速度的时间延时
+  rotor_drag_coefficient: 1.0e-4   # 桨盘侧向阻力系数。有侧风或无人机横向运动时，它决定气流在桨盘平面内产生多大的阻力。 暂时不用！
+  rolling_moment_coefficient: 1.0e-6  # 桨盘侧向气流引起的力矩系数。它和上面的轴向反扭矩分别计算。 暂时不用！
+  rotor_velocity_slowdown_sim: 10.0 # 仿真缩放 降低仿真误差
+
+rotors:
+  - {joint: joint1, axis_sign: -1, spin: CW}     # axis_sign 表示推力方向沿着轴向正方向还是负方向（onshape配置阶段旋转配置） 
+  - {joint: joint2, axis_sign: -1, spin: CCW}
+  - {joint: joint3, axis_sign: -1, spin: CW}
+  - {joint: joint4, axis_sign: -1, spin: CCW}
+  - {joint: joint5, axis_sign: -1, spin: CW}
+  - {joint: joint6, axis_sign: -1, spin: CCW}
+
+# 启用舵机模式时，删掉组名后的 []，再取消所需通道的注释。
+# 每个关节和执行器只填入一组。actuator 省略时与 joint 同名。
+# max_torque_nm 是正负双向限幅。下列增益和限幅均为示例值。
+
+# 位置 PID。按列表顺序传入目标关节角，单位 rad。
+# 若 ki 大于零，将 integral_limit_nm 填为正数，限制积分项输出的力矩。
+P_pid: []
+  # - {joint: delta_joint1, kp: 5.0, ki: 0.0, kd: 0.1, max_torque_nm: 1.0, integral_limit_nm: 0.0}
+  # - {joint: delta_joint2, kp: 5.0, ki: 0.0, kd: 0.1, max_torque_nm: 1.0, integral_limit_nm: 0.0}
+  # - {joint: delta_joint3, kp: 5.0, ki: 0.0, kd: 0.1, max_torque_nm: 1.0, integral_limit_nm: 0.0}
+
+# 直接力矩控制。按列表顺序传入力矩，单位 N·m，正方向沿 MJCF 关节轴。
+T_ctrl: []
+  # - {joint: delta_joint1, max_torque_nm: 1.0}
+  # - {joint: delta_joint2, max_torque_nm: 1.0}
+  # - {joint: delta_joint3, max_torque_nm: 1.0}
