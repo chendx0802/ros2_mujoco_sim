@@ -29,6 +29,24 @@ motor_defaults:
   rotor_drag_coefficient: 0.0001
   rolling_moment_coefficient: 1.0e-06
   rotor_velocity_slowdown_sim: 10
-P_pid: []
+P_pid:
+- joint: delta_joint1
+  actuator: delta_joint1
+  kp: 1
+  ki: 1.1
+  max_torque_nm: 12
+  integral_limit_nm: 6
+- joint: delta_joint2
+  actuator: delta_joint2
+  kp: 1
+  ki: 1.1
+  max_torque_nm: 12
+  integral_limit_nm: 6
+- joint: delta_joint3
+  actuator: delta_joint3
+  kp: 1
+  ki: 1.1
+  max_torque_nm: 12
+  integral_limit_nm: 6
 T_ctrl: []
 frames: []

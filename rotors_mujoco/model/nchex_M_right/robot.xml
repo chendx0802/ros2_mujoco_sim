@@ -1,0 +1,838 @@
+<?xml version="1.0" ?>
+<!-- Generated using onshape-to-robot -->
+<!-- Onshape https://cad.onshape.com/documents/bb2bb2969a97e63e7042e2fc/w/a1f475c8a1bd01f4d4154d98/e/af53f2d8596eaec22a3ea8a8 -->
+<mujoco model="nchex_M_true">
+  <compiler angle="radian" meshdir="assets" autolimits="true"/>
+  <default>
+    <default class="nchex_M_true">
+      <joint frictionloss="0.1" armature="0.005"/>
+      <position kp="50" dampratio="1"/>
+      <default class="visual">
+        <geom type="mesh" contype="0" conaffinity="0" group="2"/>
+      </default>
+      <default class="collision">
+        <geom group="3"/>
+      </default>
+    </default>
+  </default>
+  <worldbody>
+    <!-- Link top_plate_par -->
+    <body name="top_plate_par" pos="0 0 0" quat="0.7071067811865476 0.0 0.0 -0.7071067811865475" childclass="nchex_M_true">
+      <freejoint name="top_plate_par_freejoint"/>
+      <inertial pos="2.87e-10 0.0572935 0.0241255" mass="2.10545" fullinertia="0.0383195 0.00844913 0.0452046 -4.6e-11 5.54531e-07 0.00303322"/>
+      <!-- Part lower_leg_mounting_clamp_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par_3" material="lower_leg_mounting_clamp_par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par_3" material="lower_leg_mounting_clamp_par_3_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_1" material="16s_dc_maxxon_motor_par__0_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_1" material="16s_dc_maxxon_motor_par__0_1_material"/>
+      <!-- Part support_leg_par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par_2" material="support_leg_par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par_2" material="support_leg_par_2_material"/>
+      <!-- Part lower_leg_mounting_clamp_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par_1" material="lower_leg_mounting_clamp_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par_1" material="lower_leg_mounting_clamp_par_1_material"/>
+      <!-- Part landing_pipe_par -->
+      <geom type="mesh" class="visual" pos="0.0277702 0.224691 0.128457" quat="0.707107 0 0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <geom type="mesh" class="collision" pos="0.0277702 0.224691 0.128457" quat="0.707107 0 0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <!-- Part casing_cover_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par" material="casing_cover_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par" material="casing_cover_par_material"/>
+      <!-- Part landing_split_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par_3" material="landing_split_par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par_3" material="landing_split_par_3_material"/>
+      <!-- Part casing_cover_par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_2" material="casing_cover_par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_2" material="casing_cover_par_2_material"/>
+      <!-- Part top_plate_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="top_plate_par" material="top_plate_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="top_plate_par" material="top_plate_par_material"/>
+      <!-- Part landing_split_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par" material="landing_split_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par" material="landing_split_par_material"/>
+      <!-- Part landing_split_par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par_2" material="landing_split_par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par_2" material="landing_split_par_2_material"/>
+      <!-- Part motor_casing__par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_3" material="motor_casing__par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_3" material="motor_casing__par_3_material"/>
+      <!-- Part arm_connector_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par" material="arm_connector_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par" material="arm_connector_par_material"/>
+      <!-- Part landing_pipe_par_2 -->
+      <geom type="mesh" class="visual" pos="0.0277702 0.133169 0.128457" quat="0.707107 0 0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <geom type="mesh" class="collision" pos="0.0277702 0.133169 0.128457" quat="0.707107 0 0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_2" material="16s_dc_maxxon_motor_par__0_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_2" material="16s_dc_maxxon_motor_par__0_2_material"/>
+      <!-- Part motor_casing__par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_1" material="motor_casing__par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_1" material="motor_casing__par_1_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_4 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_4" material="16s_dc_maxxon_motor_par__0_4_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_4" material="16s_dc_maxxon_motor_par__0_4_material"/>
+      <!-- Part casing_cover_par_4 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_4" material="casing_cover_par_4_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_4" material="casing_cover_par_4_material"/>
+      <!-- Part landing_split_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par_1" material="landing_split_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_split_par_1" material="landing_split_par_1_material"/>
+      <!-- Part lower_leg_mounting_clamp_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par" material="lower_leg_mounting_clamp_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par" material="lower_leg_mounting_clamp_par_material"/>
+      <!-- Part landing_pipe_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <!-- Part motor_casing__par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_2" material="motor_casing__par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_2" material="motor_casing__par_2_material"/>
+      <!-- Part support_leg_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par_3" material="support_leg_par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par_3" material="support_leg_par_3_material"/>
+      <!-- Part casing_cover_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_1" material="casing_cover_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_1" material="casing_cover_par_1_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_5 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_5" material="16s_dc_maxxon_motor_par__0_5_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_5" material="16s_dc_maxxon_motor_par__0_5_material"/>
+      <!-- Part support_leg_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par_1" material="support_leg_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par_1" material="support_leg_par_1_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_2_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_2__2" material="16s_dc_maxxon_motor_par__0_2__2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_2__2" material="16s_dc_maxxon_motor_par__0_2__2_material"/>
+      <!-- Part arm_connector_par_5 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_5" material="arm_connector_par_5_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_5" material="arm_connector_par_5_material"/>
+      <!-- Part arm_connector_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_3" material="arm_connector_par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_3" material="arm_connector_par_3_material"/>
+      <!-- Part main_arm_par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_2" material="main_arm_par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_2" material="main_arm_par_2_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_5_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_5__2" material="16s_dc_maxxon_motor_par__0_5__2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_5__2" material="16s_dc_maxxon_motor_par__0_5__2_material"/>
+      <!-- Part motor_casing__par_5 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_5" material="motor_casing__par_5_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_5" material="motor_casing__par_5_material"/>
+      <!-- Part main_arm_par_4 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_4" material="main_arm_par_4_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_4" material="main_arm_par_4_material"/>
+      <!-- Part casing_cover_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_3" material="casing_cover_par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_3" material="casing_cover_par_3_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_4_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_4__2" material="16s_dc_maxxon_motor_par__0_4__2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_4__2" material="16s_dc_maxxon_motor_par__0_4__2_material"/>
+      <!-- Part landing_pipe_par_4 -->
+      <geom type="mesh" class="visual" pos="0.0277702 -0.224691 0.128457" quat="0.707107 0 0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <geom type="mesh" class="collision" pos="0.0277702 -0.224691 0.128457" quat="0.707107 0 0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <!-- Part motor_casing__par_4 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_4" material="motor_casing__par_4_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par_4" material="motor_casing__par_4_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_1_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_1__2" material="16s_dc_maxxon_motor_par__0_1__2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_1__2" material="16s_dc_maxxon_motor_par__0_1__2_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0" material="16s_dc_maxxon_motor_par__0_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0" material="16s_dc_maxxon_motor_par__0_material"/>
+      <!-- Part landing_pipe_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_pipe_par_1" material="landing_pipe_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="landing_pipe_par_1" material="landing_pipe_par_1_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_3" material="16s_dc_maxxon_motor_par__0_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_3" material="16s_dc_maxxon_motor_par__0_3_material"/>
+      <!-- Part main_arm_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par" material="main_arm_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par" material="main_arm_par_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_3_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_3__2" material="16s_dc_maxxon_motor_par__0_3__2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0_3__2" material="16s_dc_maxxon_motor_par__0_3__2_material"/>
+      <!-- Part motor_casing__par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par" material="motor_casing__par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="motor_casing__par" material="motor_casing__par_material"/>
+      <!-- Part arm_connector_par_4 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_4" material="arm_connector_par_4_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_4" material="arm_connector_par_4_material"/>
+      <!-- Part main_arm_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_1" material="main_arm_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_1" material="main_arm_par_1_material"/>
+      <!-- Part landing_pipe_par_5 -->
+      <geom type="mesh" class="visual" pos="0.0277702 -0.133169 0.128457" quat="0.707107 0 -0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <geom type="mesh" class="collision" pos="0.0277702 -0.133169 0.128457" quat="0.707107 0 -0 -0.707107" mesh="landing_pipe_par" material="landing_pipe_par_material"/>
+      <!-- Part bottom_plate_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="bottom_plate_par" material="bottom_plate_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="bottom_plate_par" material="bottom_plate_par_material"/>
+      <!-- Part arm_connector_par_1 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_1" material="arm_connector_par_1_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_1" material="arm_connector_par_1_material"/>
+      <!-- Part lower_leg_mounting_clamp_par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par_2" material="lower_leg_mounting_clamp_par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="lower_leg_mounting_clamp_par_2" material="lower_leg_mounting_clamp_par_2_material"/>
+      <!-- Part 16s_dc_maxxon_motor_par__0_6 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0__2" material="16s_dc_maxxon_motor_par__0__2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="16s_dc_maxxon_motor_par__0__2" material="16s_dc_maxxon_motor_par__0__2_material"/>
+      <!-- Part main_arm_par_3 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_3" material="main_arm_par_3_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_3" material="main_arm_par_3_material"/>
+      <!-- Part arm_connector_par_2 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_2" material="arm_connector_par_2_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="arm_connector_par_2" material="arm_connector_par_2_material"/>
+      <!-- Part support_leg_par -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par" material="support_leg_par_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="support_leg_par" material="support_leg_par_material"/>
+      <!-- Part casing_cover_par_5 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_5" material="casing_cover_par_5_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="casing_cover_par_5" material="casing_cover_par_5_material"/>
+      <!-- Part main_arm_par_5 -->
+      <geom type="mesh" class="visual" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_5" material="main_arm_par_5_material"/>
+      <geom type="mesh" class="collision" pos="-0 -0 -0.002039" quat="1 0 -0 0" mesh="main_arm_par_5" material="main_arm_par_5_material"/>
+      <!-- Part duojianzhuangjia2__零件几何体 -->
+      <geom type="mesh" class="visual" pos="-0 0.307852 -0.0010195" quat="0.183013 -0.183013 0.683013 0.683013" mesh="duojianzhuangjia2__零件几何体" material="duojianzhuangjia2__零件几何体_material"/>
+      <geom type="mesh" class="collision" pos="-0 0.307852 -0.0010195" quat="0.183013 -0.183013 0.683013 0.683013" mesh="duojianzhuangjia2__零件几何体" material="duojianzhuangjia2__零件几何体_material"/>
+      <!-- Part wj_bb00_0070_25t__manifold_solid_brep__108613 -->
+      <geom type="mesh" class="visual" pos="-0.02135 0.307852 0.0839805" quat="0.5 -0.5 0.5 0.5" mesh="wj_bb00_0070_25t__manifold_solid_brep__108613" material="wj_bb00_0070_25t__manifold_solid_brep__108613_material"/>
+      <geom type="mesh" class="collision" pos="-0.02135 0.307852 0.0839805" quat="0.5 -0.5 0.5 0.5" mesh="wj_bb00_0070_25t__manifold_solid_brep__108613" material="wj_bb00_0070_25t__manifold_solid_brep__108613_material"/>
+      <!-- Part wj_wk00_0018__manifold_solid_brep__72444 -->
+      <geom type="mesh" class="visual" pos="-0.0046 0.307853 0.0739805" quat="0.707107 0 -0.707107 -0" mesh="wj_wk00_0018__manifold_solid_brep__72444" material="wj_wk00_0018__manifold_solid_brep__72444_material"/>
+      <geom type="mesh" class="collision" pos="-0.0046 0.307853 0.0739805" quat="0.707107 0 -0.707107 -0" mesh="wj_wk00_0018__manifold_solid_brep__72444" material="wj_wk00_0018__manifold_solid_brep__72444_material"/>
+      <!-- Part choucheng__manifold_solid_brep__2615 -->
+      <geom type="mesh" class="visual" pos="-0.0086 0.307852 0.0839805" quat="0.5 -0.5 0.5 0.5" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <geom type="mesh" class="collision" pos="-0.0086 0.307852 0.0839805" quat="0.5 -0.5 0.5 0.5" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <!-- Part outputgear__manifold_solid_brep__25524 -->
+      <geom type="mesh" class="visual" pos="-0.00935 0.307852 0.0839805" quat="0.707107 0 0.707107 0" mesh="outputgear__manifold_solid_brep__25524" material="outputgear__manifold_solid_brep__25524_material"/>
+      <geom type="mesh" class="collision" pos="-0.00935 0.307852 0.0839805" quat="0.707107 0 0.707107 0" mesh="outputgear__manifold_solid_brep__25524" material="outputgear__manifold_solid_brep__25524_material"/>
+      <!-- Part wj_fdp0_0010__manifold_solid_brep__123991 -->
+      <geom type="mesh" class="visual" pos="0.023 0.307852 0.0839805" quat="0.5 -0.5 -0.5 -0.5" mesh="wj_fdp0_0010__manifold_solid_brep__123991" material="wj_fdp0_0010__manifold_solid_brep__123991_material"/>
+      <geom type="mesh" class="collision" pos="0.023 0.307852 0.0839805" quat="0.5 -0.5 -0.5 -0.5" mesh="wj_fdp0_0010__manifold_solid_brep__123991" material="wj_fdp0_0010__manifold_solid_brep__123991_material"/>
+      <!-- Part wj_wk00_00xx__manifold_solid_brep__91483 -->
+      <geom type="mesh" class="visual" pos="-0.0045 0.307852 0.0739805" quat="0.707107 0 -0.707107 -0" mesh="wj_wk00_00xx__manifold_solid_brep__91483" material="wj_wk00_00xx__manifold_solid_brep__91483_material"/>
+      <geom type="mesh" class="collision" pos="-0.0045 0.307852 0.0739805" quat="0.707107 0 -0.707107 -0" mesh="wj_wk00_00xx__manifold_solid_brep__91483" material="wj_wk00_00xx__manifold_solid_brep__91483_material"/>
+      <!-- Part m20x20__manifold_solid_brep__92281 -->
+      <geom type="mesh" class="visual" pos="0.018 0.300202 0.0916305" quat="0.5 -0.5 -0.5 -0.5" mesh="m20x20__manifold_solid_brep__92281" material="m20x20__manifold_solid_brep__92281_material"/>
+      <geom type="mesh" class="collision" pos="0.018 0.300202 0.0916305" quat="0.5 -0.5 -0.5 -0.5" mesh="m20x20__manifold_solid_brep__92281" material="m20x20__manifold_solid_brep__92281_material"/>
+      <!-- Part mf85zz__manifold_solid_brep__109318 -->
+      <geom type="mesh" class="visual" pos="0.0211 0.307852 0.0839805" quat="0.5 -0.5 -0.5 -0.5" mesh="mf85zz__manifold_solid_brep__109318" material="mf85zz__manifold_solid_brep__109318_material"/>
+      <geom type="mesh" class="collision" pos="0.0211 0.307852 0.0839805" quat="0.5 -0.5 -0.5 -0.5" mesh="mf85zz__manifold_solid_brep__109318" material="mf85zz__manifold_solid_brep__109318_material"/>
+      <!-- Part choucheng__manifold_solid_brep__2615_2 -->
+      <geom type="mesh" class="visual" pos="-0.0186 0.307852 0.0839805" quat="0.5 -0.5 0.5 0.5" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <geom type="mesh" class="collision" pos="-0.0186 0.307852 0.0839805" quat="0.5 -0.5 0.5 0.5" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <!-- Part wj_bb00_0071__manifold_solid_brep__117832 -->
+      <geom type="mesh" class="visual" pos="0.0211 0.307852 0.0839805" quat="0.5 -0.5 -0.5 -0.5" mesh="wj_bb00_0071__manifold_solid_brep__117832" material="wj_bb00_0071__manifold_solid_brep__117832_material"/>
+      <geom type="mesh" class="collision" pos="0.0211 0.307852 0.0839805" quat="0.5 -0.5 -0.5 -0.5" mesh="wj_bb00_0071__manifold_solid_brep__117832" material="wj_bb00_0071__manifold_solid_brep__117832_material"/>
+      <!-- Part wj_bb00_0070_25t__manifold_solid_brep__108613_2 -->
+      <geom type="mesh" class="visual" pos="0.0842872 0.307852 -0.0250299" quat="0.183013 -0.183013 -0.683013 -0.683013" mesh="wj_bb00_0070_25t__manifold_solid_brep__108613" material="wj_bb00_0070_25t__manifold_solid_brep__108613_material"/>
+      <geom type="mesh" class="collision" pos="0.0842872 0.307852 -0.0250299" quat="0.183013 -0.183013 -0.683013 -0.683013" mesh="wj_bb00_0070_25t__manifold_solid_brep__108613" material="wj_bb00_0070_25t__manifold_solid_brep__108613_material"/>
+      <!-- Part wj_wk00_0018__manifold_solid_brep__72444_2 -->
+      <geom type="mesh" class="visual" pos="0.0672519 0.307853 -0.0345358" quat="0.965926 0 0.258819 0" mesh="wj_wk00_0018__manifold_solid_brep__72444" material="wj_wk00_0018__manifold_solid_brep__72444_material"/>
+      <geom type="mesh" class="collision" pos="0.0672519 0.307853 -0.0345358" quat="0.965926 0 0.258819 0" mesh="wj_wk00_0018__manifold_solid_brep__72444" material="wj_wk00_0018__manifold_solid_brep__72444_material"/>
+      <!-- Part choucheng__manifold_solid_brep__2615_3 -->
+      <geom type="mesh" class="visual" pos="0.0779122 0.307852 -0.0360717" quat="0.183013 -0.183013 -0.683013 -0.683013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <geom type="mesh" class="collision" pos="0.0779122 0.307852 -0.0360717" quat="0.183013 -0.183013 -0.683013 -0.683013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <!-- Part outputgear__manifold_solid_brep__25524_2 -->
+      <geom type="mesh" class="visual" pos="0.0782872 0.307852 -0.0354222" quat="0.258819 0 -0.965926 -0" mesh="outputgear__manifold_solid_brep__25524" material="outputgear__manifold_solid_brep__25524_material"/>
+      <geom type="mesh" class="collision" pos="0.0782872 0.307852 -0.0354222" quat="0.258819 0 -0.965926 -0" mesh="outputgear__manifold_solid_brep__25524" material="outputgear__manifold_solid_brep__25524_material"/>
+      <!-- Part wj_fdp0_0010__manifold_solid_brep__123991_2 -->
+      <geom type="mesh" class="visual" pos="0.0621122 0.307852 -0.0634381" quat="0.683013 -0.683013 0.183013 0.183013" mesh="wj_fdp0_0010__manifold_solid_brep__123991" material="wj_fdp0_0010__manifold_solid_brep__123991_material"/>
+      <geom type="mesh" class="collision" pos="0.0621122 0.307852 -0.0634381" quat="0.683013 -0.683013 0.183013 0.183013" mesh="wj_fdp0_0010__manifold_solid_brep__123991" material="wj_fdp0_0010__manifold_solid_brep__123991_material"/>
+      <!-- Part wj_wk00_00xx__manifold_solid_brep__91483_2 -->
+      <geom type="mesh" class="visual" pos="0.0672019 0.307852 -0.0346224" quat="0.965926 0 0.258819 0" mesh="wj_wk00_00xx__manifold_solid_brep__91483" material="wj_wk00_00xx__manifold_solid_brep__91483_material"/>
+      <geom type="mesh" class="collision" pos="0.0672019 0.307852 -0.0346224" quat="0.965926 0 0.258819 0" mesh="wj_wk00_00xx__manifold_solid_brep__91483" material="wj_wk00_00xx__manifold_solid_brep__91483_material"/>
+      <!-- Part m20x20__manifold_solid_brep__92281_2 -->
+      <geom type="mesh" class="visual" pos="0.0712373 0.300202 -0.062933" quat="0.683013 -0.683013 0.183013 0.183013" mesh="m20x20__manifold_solid_brep__92281" material="m20x20__manifold_solid_brep__92281_material"/>
+      <geom type="mesh" class="collision" pos="0.0712373 0.300202 -0.062933" quat="0.683013 -0.683013 0.183013 0.183013" mesh="m20x20__manifold_solid_brep__92281" material="m20x20__manifold_solid_brep__92281_material"/>
+      <!-- Part mf85zz__manifold_solid_brep__109318_2 -->
+      <geom type="mesh" class="visual" pos="0.0630622 0.307852 -0.0617926" quat="0.683013 -0.683013 0.183013 0.183013" mesh="mf85zz__manifold_solid_brep__109318" material="mf85zz__manifold_solid_brep__109318_material"/>
+      <geom type="mesh" class="collision" pos="0.0630622 0.307852 -0.0617926" quat="0.683013 -0.683013 0.183013 0.183013" mesh="mf85zz__manifold_solid_brep__109318" material="mf85zz__manifold_solid_brep__109318_material"/>
+      <!-- Part choucheng__manifold_solid_brep__2615_4 -->
+      <geom type="mesh" class="visual" pos="0.0829122 0.307852 -0.0274114" quat="0.183013 -0.183013 -0.683013 -0.683013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <geom type="mesh" class="collision" pos="0.0829122 0.307852 -0.0274114" quat="0.183013 -0.183013 -0.683013 -0.683013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <!-- Part wj_bb00_0071__manifold_solid_brep__117832_2 -->
+      <geom type="mesh" class="visual" pos="0.0630622 0.307852 -0.0617926" quat="0.683013 -0.683013 0.183013 0.183013" mesh="wj_bb00_0071__manifold_solid_brep__117832" material="wj_bb00_0071__manifold_solid_brep__117832_material"/>
+      <geom type="mesh" class="collision" pos="0.0630622 0.307852 -0.0617926" quat="0.683013 -0.683013 0.183013 0.183013" mesh="wj_bb00_0071__manifold_solid_brep__117832" material="wj_bb00_0071__manifold_solid_brep__117832_material"/>
+      <!-- Part wj_bb00_0070_25t__manifold_solid_brep__108613_3 -->
+      <geom type="mesh" class="visual" pos="-0.0629372 0.307852 -0.0620091" quat="0.683013 -0.683013 -0.183013 -0.183013" mesh="wj_bb00_0070_25t__manifold_solid_brep__108613" material="wj_bb00_0070_25t__manifold_solid_brep__108613_material"/>
+      <geom type="mesh" class="collision" pos="-0.0629372 0.307852 -0.0620091" quat="0.683013 -0.683013 -0.183013 -0.183013" mesh="wj_bb00_0070_25t__manifold_solid_brep__108613" material="wj_bb00_0070_25t__manifold_solid_brep__108613_material"/>
+      <!-- Part wj_wk00_0018__manifold_solid_brep__72444_3 -->
+      <geom type="mesh" class="visual" pos="-0.0626519 0.307853 -0.0425032" quat="0.258819 -0 0.965926 0" mesh="wj_wk00_0018__manifold_solid_brep__72444" material="wj_wk00_0018__manifold_solid_brep__72444_material"/>
+      <geom type="mesh" class="collision" pos="-0.0626519 0.307853 -0.0425032" quat="0.258819 -0 0.965926 0" mesh="wj_wk00_0018__manifold_solid_brep__72444" material="wj_wk00_0018__manifold_solid_brep__72444_material"/>
+      <!-- Part choucheng__manifold_solid_brep__2615_5 -->
+      <geom type="mesh" class="visual" pos="-0.0693122 0.307852 -0.0509673" quat="0.683013 -0.683013 -0.183013 -0.183013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <geom type="mesh" class="collision" pos="-0.0693122 0.307852 -0.0509673" quat="0.683013 -0.683013 -0.183013 -0.183013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <!-- Part outputgear__manifold_solid_brep__25524_3 -->
+      <geom type="mesh" class="visual" pos="-0.0689372 0.307852 -0.0516168" quat="0.965926 0 -0.258819 0" mesh="outputgear__manifold_solid_brep__25524" material="outputgear__manifold_solid_brep__25524_material"/>
+      <geom type="mesh" class="collision" pos="-0.0689372 0.307852 -0.0516168" quat="0.965926 0 -0.258819 0" mesh="outputgear__manifold_solid_brep__25524" material="outputgear__manifold_solid_brep__25524_material"/>
+      <!-- Part wj_fdp0_0010__manifold_solid_brep__123991_3 -->
+      <geom type="mesh" class="visual" pos="-0.0851122 0.307852 -0.0236009" quat="0.183013 -0.183013 0.683013 0.683013" mesh="wj_fdp0_0010__manifold_solid_brep__123991" material="wj_fdp0_0010__manifold_solid_brep__123991_material"/>
+      <geom type="mesh" class="collision" pos="-0.0851122 0.307852 -0.0236009" quat="0.183013 -0.183013 0.683013 0.683013" mesh="wj_fdp0_0010__manifold_solid_brep__123991" material="wj_fdp0_0010__manifold_solid_brep__123991_material"/>
+      <!-- Part wj_wk00_00xx__manifold_solid_brep__91483_3 -->
+      <geom type="mesh" class="visual" pos="-0.0627019 0.307852 -0.0424166" quat="0.258819 -0 0.965926 0" mesh="wj_wk00_00xx__manifold_solid_brep__91483" material="wj_wk00_00xx__manifold_solid_brep__91483_material"/>
+      <geom type="mesh" class="collision" pos="-0.0627019 0.307852 -0.0424166" quat="0.258819 -0 0.965926 0" mesh="wj_wk00_00xx__manifold_solid_brep__91483" material="wj_wk00_00xx__manifold_solid_brep__91483_material"/>
+      <!-- Part m20x20__manifold_solid_brep__92281_3 -->
+      <geom type="mesh" class="visual" pos="-0.0892373 0.300202 -0.031756" quat="0.183013 -0.183013 0.683013 0.683013" mesh="m20x20__manifold_solid_brep__92281" material="m20x20__manifold_solid_brep__92281_material"/>
+      <geom type="mesh" class="collision" pos="-0.0892373 0.300202 -0.031756" quat="0.183013 -0.183013 0.683013 0.683013" mesh="m20x20__manifold_solid_brep__92281" material="m20x20__manifold_solid_brep__92281_material"/>
+      <!-- Part mf85zz__manifold_solid_brep__109318_3 -->
+      <geom type="mesh" class="visual" pos="-0.0841622 0.307852 -0.0252464" quat="0.183013 -0.183013 0.683013 0.683013" mesh="mf85zz__manifold_solid_brep__109318" material="mf85zz__manifold_solid_brep__109318_material"/>
+      <geom type="mesh" class="collision" pos="-0.0841622 0.307852 -0.0252464" quat="0.183013 -0.183013 0.683013 0.683013" mesh="mf85zz__manifold_solid_brep__109318" material="mf85zz__manifold_solid_brep__109318_material"/>
+      <!-- Part choucheng__manifold_solid_brep__2615_6 -->
+      <geom type="mesh" class="visual" pos="-0.0643122 0.307852 -0.0596276" quat="0.683013 -0.683013 -0.183013 -0.183013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <geom type="mesh" class="collision" pos="-0.0643122 0.307852 -0.0596276" quat="0.683013 -0.683013 -0.183013 -0.183013" mesh="choucheng__manifold_solid_brep__2615" material="choucheng__manifold_solid_brep__2615_material"/>
+      <!-- Part wj_bb00_0071__manifold_solid_brep__117832_3 -->
+      <geom type="mesh" class="visual" pos="-0.0841622 0.307852 -0.0252464" quat="0.183013 -0.183013 0.683013 0.683013" mesh="wj_bb00_0071__manifold_solid_brep__117832" material="wj_bb00_0071__manifold_solid_brep__117832_material"/>
+      <geom type="mesh" class="collision" pos="-0.0841622 0.307852 -0.0252464" quat="0.183013 -0.183013 0.683013 0.683013" mesh="wj_bb00_0071__manifold_solid_brep__117832" material="wj_bb00_0071__manifold_solid_brep__117832_material"/>
+      <!-- Part pcb_a__manifold_solid_brep__119537 -->
+      <geom type="mesh" class="visual" pos="0.01475 0.307852 0.0738695" quat="0.707107 0 -0.707107 -0" mesh="pcb_a__manifold_solid_brep__119537" material="pcb_a__manifold_solid_brep__119537_material"/>
+      <geom type="mesh" class="collision" pos="0.01475 0.307852 0.0738695" quat="0.707107 0 -0.707107 -0" mesh="pcb_a__manifold_solid_brep__119537" material="pcb_a__manifold_solid_brep__119537_material"/>
+      <!-- Part 3pin_1__manifold_solid_brep__123012 -->
+      <geom type="mesh" class="visual" pos="0.0102 0.314702 0.0794195" quat="0.707107 0 -0.707107 -0" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <geom type="mesh" class="collision" pos="0.0102 0.314702 0.0794195" quat="0.707107 0 -0.707107 -0" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <!-- Part mainpcb__manifold_solid_brep__120650 -->
+      <geom type="mesh" class="visual" pos="0.00725 0.307852 0.0805695" quat="0.707107 0 0.707107 0" mesh="mainpcb__manifold_solid_brep__120650" material="mainpcb__manifold_solid_brep__120650_material"/>
+      <geom type="mesh" class="collision" pos="0.00725 0.307852 0.0805695" quat="0.707107 0 0.707107 0" mesh="mainpcb__manifold_solid_brep__120650" material="mainpcb__manifold_solid_brep__120650_material"/>
+      <!-- Part 3pin_1__manifold_solid_brep__123012_2 -->
+      <geom type="mesh" class="visual" pos="0.0102 0.301002 0.0794195" quat="0 -0.707107 -0 0.707107" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <geom type="mesh" class="collision" pos="0.0102 0.301002 0.0794195" quat="0 -0.707107 -0 0.707107" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <!-- Part paizhing2_54__manifold_solid_brep__123687 -->
+      <geom type="mesh" class="visual" pos="0.01175 0.307852 0.0869695" quat="0.5 -0.5 -0.5 -0.5" mesh="paizhing2_54__manifold_solid_brep__123687" material="paizhing2_54__manifold_solid_brep__123687_material"/>
+      <geom type="mesh" class="collision" pos="0.01175 0.307852 0.0869695" quat="0.5 -0.5 -0.5 -0.5" mesh="paizhing2_54__manifold_solid_brep__123687" material="paizhing2_54__manifold_solid_brep__123687_material"/>
+      <!-- Part pcb_a__manifold_solid_brep__119537_2 -->
+      <geom type="mesh" class="visual" pos="0.0574808 0.307852 -0.0512379" quat="0.965926 0 0.258819 0" mesh="pcb_a__manifold_solid_brep__119537" material="pcb_a__manifold_solid_brep__119537_material"/>
+      <geom type="mesh" class="collision" pos="0.0574808 0.307852 -0.0512379" quat="0.965926 0 0.258819 0" mesh="pcb_a__manifold_solid_brep__119537" material="pcb_a__manifold_solid_brep__119537_material"/>
+      <!-- Part 3pin_1__manifold_solid_brep__123012_3 -->
+      <geom type="mesh" class="visual" pos="0.0645622 0.314702 -0.0500725" quat="0.965926 0 0.258819 0" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <geom type="mesh" class="collision" pos="0.0645622 0.314702 -0.0500725" quat="0.965926 0 0.258819 0" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <!-- Part mainpcb__manifold_solid_brep__120650_2 -->
+      <geom type="mesh" class="visual" pos="0.0670331 0.307852 -0.0480927" quat="0.258819 0 -0.965926 -0" mesh="mainpcb__manifold_solid_brep__120650" material="mainpcb__manifold_solid_brep__120650_material"/>
+      <geom type="mesh" class="collision" pos="0.0670331 0.307852 -0.0480927" quat="0.258819 0 -0.965926 -0" mesh="mainpcb__manifold_solid_brep__120650" material="mainpcb__manifold_solid_brep__120650_material"/>
+      <!-- Part 3pin_1__manifold_solid_brep__123012_4 -->
+      <geom type="mesh" class="visual" pos="0.0645622 0.301002 -0.0500725" quat="0 -0.258819 0 -0.965926" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <geom type="mesh" class="collision" pos="0.0645622 0.301002 -0.0500725" quat="0 -0.258819 0 -0.965926" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <!-- Part paizhing2_54__manifold_solid_brep__123687_2 -->
+      <geom type="mesh" class="visual" pos="0.0703257 0.307852 -0.0551898" quat="0.683013 -0.683013 0.183013 0.183013" mesh="paizhing2_54__manifold_solid_brep__123687" material="paizhing2_54__manifold_solid_brep__123687_material"/>
+      <geom type="mesh" class="collision" pos="0.0703257 0.307852 -0.0551898" quat="0.683013 -0.683013 0.183013 0.183013" mesh="paizhing2_54__manifold_solid_brep__123687" material="paizhing2_54__manifold_solid_brep__123687_material"/>
+      <!-- Part pcb_a__manifold_solid_brep__119537_3 -->
+      <geom type="mesh" class="visual" pos="-0.0722308 0.307852 -0.0256901" quat="0.258819 -0 0.965926 0" mesh="pcb_a__manifold_solid_brep__119537" material="pcb_a__manifold_solid_brep__119537_material"/>
+      <geom type="mesh" class="collision" pos="-0.0722308 0.307852 -0.0256901" quat="0.258819 -0 0.965926 0" mesh="pcb_a__manifold_solid_brep__119537" material="pcb_a__manifold_solid_brep__119537_material"/>
+      <!-- Part 3pin_1__manifold_solid_brep__123012_5 -->
+      <geom type="mesh" class="visual" pos="-0.0747622 0.314702 -0.0324055" quat="0.258819 -0 0.965926 0" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <geom type="mesh" class="collision" pos="-0.0747622 0.314702 -0.0324055" quat="0.258819 -0 0.965926 0" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <!-- Part mainpcb__manifold_solid_brep__120650_3 -->
+      <geom type="mesh" class="visual" pos="-0.0742831 0.307852 -0.0355353" quat="0.965926 0 -0.258819 0" mesh="mainpcb__manifold_solid_brep__120650" material="mainpcb__manifold_solid_brep__120650_material"/>
+      <geom type="mesh" class="collision" pos="-0.0742831 0.307852 -0.0355353" quat="0.965926 0 -0.258819 0" mesh="mainpcb__manifold_solid_brep__120650" material="mainpcb__manifold_solid_brep__120650_material"/>
+      <!-- Part 3pin_1__manifold_solid_brep__123012_6 -->
+      <geom type="mesh" class="visual" pos="-0.0747622 0.301002 -0.0324055" quat="0 -0.965926 -0 -0.258819" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <geom type="mesh" class="collision" pos="-0.0747622 0.301002 -0.0324055" quat="0 -0.965926 -0 -0.258819" mesh="3pin_1__manifold_solid_brep__123012" material="3pin_1__manifold_solid_brep__123012_material"/>
+      <!-- Part paizhing2_54__manifold_solid_brep__123687_3 -->
+      <geom type="mesh" class="visual" pos="-0.0820757 0.307852 -0.0348382" quat="0.183013 -0.183013 0.683013 0.683013" mesh="paizhing2_54__manifold_solid_brep__123687" material="paizhing2_54__manifold_solid_brep__123687_material"/>
+      <geom type="mesh" class="collision" pos="-0.0820757 0.307852 -0.0348382" quat="0.183013 -0.183013 0.683013 0.683013" mesh="paizhing2_54__manifold_solid_brep__123687" material="paizhing2_54__manifold_solid_brep__123687_material"/>
+      <!-- Part mid_ke___manifold_solid_brep__1569 -->
+      <geom type="mesh" class="visual" pos="-0.008725 -0.316056 -0.0010195" quat="0.5 -0.5 -0.5 0.5" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <geom type="mesh" class="collision" pos="-0.008725 -0.316056 -0.0010195" quat="0.5 -0.5 -0.5 0.5" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <!-- Part mid_ke___manifold_solid_brep__1569_2 -->
+      <geom type="mesh" class="visual" pos="-0.0046 0.307852 0.0739805" quat="0.707107 0 -0.707107 -0" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <geom type="mesh" class="collision" pos="-0.0046 0.307852 0.0739805" quat="0.707107 0 -0.707107 -0" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <!-- Part mid_ke___manifold_solid_brep__1569_3 -->
+      <geom type="mesh" class="visual" pos="0.0672519 0.307852 -0.0345358" quat="0.965926 0 0.258819 0" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <geom type="mesh" class="collision" pos="0.0672519 0.307852 -0.0345358" quat="0.965926 0 0.258819 0" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <!-- Part mid_ke___manifold_solid_brep__1569_4 -->
+      <geom type="mesh" class="visual" pos="-0.0626519 0.307852 -0.0425032" quat="0.258819 -0 0.965926 0" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <geom type="mesh" class="collision" pos="-0.0626519 0.307852 -0.0425032" quat="0.258819 -0 0.965926 0" mesh="mid_ke___manifold_solid_brep__1569" material="mid_ke___manifold_solid_brep__1569_material"/>
+      <!-- Frame nchex -->
+      <site group="3" name="nchex" pos="-0 -0 0.034663" quat="0 0.707107 0.707107 -0"/>
+      <!-- Frame delta.base -->
+      <site group="3" name="delta.base" pos="-0 0.295852 -0.0010195" quat="0.5 0.5 -0.5 0.5"/>
+      <!-- Link propeller_par__fillet1_5 -->
+      <body name="propeller_par__fillet1_5" pos="0.13198 -0.20092 0.0243014" quat="0.0845928 0.812448 0.299881 -0.492792">
+        <!-- Joint from top_plate_par to propeller_par__fillet1_5 -->
+        <joint axis="0 0 1" name="joint1" type="hinge"/>
+        <inertial pos="7.1706e-08 5.469e-09 -0.000922364" mass="0.005" fullinertia="3.4404e-07 9.3163e-08 4.33609e-07 -1.66014e-07 0 -0"/>
+        <!-- Part propeller_par__fillet1_5 -->
+        <geom type="mesh" class="visual" pos="-0.171013 -0.169125 0.0250028" quat="0.318398 -0.854015 0.14373 0.385516" mesh="propeller_par__fillet1_5" material="propeller_par__fillet1_5_material"/>
+        <geom type="mesh" class="collision" pos="-0.171013 -0.169125 0.0250028" quat="0.318398 -0.854015 0.14373 0.385516" mesh="propeller_par__fillet1_5" material="propeller_par__fillet1_5_material"/>
+      </body>
+      <!-- Link propeller_par__fillet1 -->
+      <body name="propeller_par__fillet1" pos="-0.13198 -0.20092 0.0243014" quat="0.305477 0.858301 0.115413 0.395833">
+        <!-- Joint from top_plate_par to propeller_par__fillet1 -->
+        <joint axis="0 0 1" name="joint2" type="hinge"/>
+        <inertial pos="-2.084e-08 -4.2115e-08 -0.000922361" mass="0.005" fullinertia="5.1338e-08 3.85868e-07 4.33611e-07 1.23766e-07 -0 -0"/>
+        <!-- Part propeller_par__fillet1 -->
+        <geom type="mesh" class="visual" pos="0.171013 -0.169125 0.0250028" quat="0.318398 -0.854015 -0.14373 -0.385516" mesh="propeller_par__fillet1" material="propeller_par__fillet1_material"/>
+        <geom type="mesh" class="collision" pos="0.171013 -0.169125 0.0250028" quat="0.318398 -0.854015 -0.14373 -0.385516" mesh="propeller_par__fillet1" material="propeller_par__fillet1_material"/>
+      </body>
+      <!-- Link propeller_par__fillet1_4 -->
+      <body name="propeller_par__fillet1_4" pos="-0.239992 -0.013838 0.0243014" quat="0.484355 -0.838928 0.214941 0.124096">
+        <!-- Joint from top_plate_par to propeller_par__fillet1_4 -->
+        <joint axis="0 0 1" name="joint3" type="hinge"/>
+        <inertial pos="1.84e-09 -5.26e-10 -0.000922361" mass="0.005" fullinertia="7.2211e-08 3.64995e-07 4.33611e-07 -1.47869e-07 0 0"/>
+        <!-- Part propeller_par__fillet1_4 -->
+        <geom type="mesh" class="visual" pos="0.239992 0.0158924 0.0250028" quat="0.5 0.866025 0 -0" mesh="propeller_par__fillet1_4" material="propeller_par__fillet1_4_material"/>
+        <geom type="mesh" class="collision" pos="0.239992 0.0158924 0.0250028" quat="0.5 0.866025 0 -0" mesh="propeller_par__fillet1_4" material="propeller_par__fillet1_4_material"/>
+      </body>
+      <!-- Link propeller_par__fillet1_2 -->
+      <body name="propeller_par__fillet1_2" pos="-0.108012 0.214758 0.0243014" quat="0.0845928 0.812448 0.299881 -0.492792">
+        <!-- Joint from top_plate_par to propeller_par__fillet1_2 -->
+        <joint axis="0 0 1" name="joint4" type="hinge"/>
+        <inertial pos="7.2449e-08 4.587e-09 -0.000922364" mass="0.005" fullinertia="3.4404e-07 9.3164e-08 4.33609e-07 -1.66014e-07 0 -0"/>
+        <!-- Part propeller_par__fillet1_2 -->
+        <geom type="mesh" class="visual" pos="0.191821 0.145098 0.0250028" quat="0.318398 -0.854015 0.14373 0.385516" mesh="propeller_par__fillet1_2" material="propeller_par__fillet1_2_material"/>
+        <geom type="mesh" class="collision" pos="0.191821 0.145098 0.0250028" quat="0.318398 -0.854015 0.14373 0.385516" mesh="propeller_par__fillet1_2" material="propeller_par__fillet1_2_material"/>
+      </body>
+      <!-- Link propeller_par__fillet1_1 -->
+      <body name="propeller_par__fillet1_1" pos="0.108012 0.214758 0.0243014" quat="0.305477 0.858301 0.115413 0.395833">
+        <!-- Joint from top_plate_par to propeller_par__fillet1_1 -->
+        <joint axis="0 0 1" name="joint5" type="hinge"/>
+        <inertial pos="-2.008e-08 -4.135e-08 -0.000922362" mass="0.005" fullinertia="5.1338e-08 3.85867e-07 4.3361e-07 1.23766e-07 -0 -0"/>
+        <!-- Part propeller_par__fillet1_1 -->
+        <geom type="mesh" class="visual" pos="-0.191821 0.145098 0.0250028" quat="0.318398 -0.854015 -0.14373 -0.385516" mesh="propeller_par__fillet1_1" material="propeller_par__fillet1_1_material"/>
+        <geom type="mesh" class="collision" pos="-0.191821 0.145098 0.0250028" quat="0.318398 -0.854015 -0.14373 -0.385516" mesh="propeller_par__fillet1_1" material="propeller_par__fillet1_1_material"/>
+      </body>
+      <!-- Link propeller_par__fillet1_3 -->
+      <body name="propeller_par__fillet1_3" pos="0.239992 -0.013838 0.0243014" quat="0.484355 -0.838928 0.214941 0.124096">
+        <!-- Joint from top_plate_par to propeller_par__fillet1_3 -->
+        <joint axis="0 0 1" name="joint6" type="hinge"/>
+        <inertial pos="1.981e-09 5.23e-10 -0.000922361" mass="0.005" fullinertia="7.2211e-08 3.64995e-07 4.33611e-07 -1.47869e-07 0 -0"/>
+        <!-- Part propeller_par__fillet1_3 -->
+        <geom type="mesh" class="visual" pos="-0.239992 0.0158924 0.0250028" quat="0.5 0.866025 -0 0" mesh="propeller_par__fillet1_3" material="propeller_par__fillet1_3_material"/>
+        <geom type="mesh" class="collision" pos="-0.239992 0.0158924 0.0250028" quat="0.5 0.866025 -0 0" mesh="propeller_par__fillet1_3" material="propeller_par__fillet1_3_material"/>
+      </body>
+      <!-- Link yaobizujian2__1 -->
+      <body name="yaobizujian2__1" pos="0.0613122 0.307852 -0.0648237" quat="0.963293 0.0190956 0.258114 0.0712657">
+        <!-- Joint from top_plate_par to yaobizujian2__1 -->
+        <joint axis="0 0 1" name="delta_joint1" type="hinge"/>
+        <inertial pos="0.0847757 -0.0214444 0.0245567" mass="0.0346" fullinertia="2.45633e-05 0.000106274 9.43471e-05 4.8729e-07 -1.39678e-07 3.8007e-08"/>
+        <!-- Part qiutoudianpian__零件几何体 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.01685" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.01685" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part qiutou__零件几何体 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.06105" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.06105" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_2 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.0561" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.0561" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part qiutou__零件几何体_2 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.0119" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.0119" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_3 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.0069" quat="0.122788 0.122788 -0.696364 -0.696364" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.0069" quat="0.122788 0.122788 -0.696364 -0.696364" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part yaobi2__零件几何体 -->
+        <geom type="mesh" class="visual" pos="-0 -0 0.0246" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="yaobi2__零件几何体" material="yaobi2__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="-0 -0 0.0246" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="yaobi2__零件几何体" material="yaobi2__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_4 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.06605" quat="0.696364 0.696364 0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.06605" quat="0.696364 0.696364 0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Link lianganzujian2__1 -->
+        <body name="lianganzujian2__1" pos="0.18 -0 -0.0119" quat="0.502464 -0.686872 -0.0874825 0.517768">
+          <!-- Joint from yaobizujian2__1 to lianganzujian2__1 -->
+          <joint axis="0 0 1" name="passive5" type="ball"/>
+          <inertial pos="-0 -0 0.125" mass="0.0212" fullinertia="8.56127e-05 8.56127e-05 2.12e-07 0 0 -0"/>
+          <!-- Part qiutoukou__零件几何体 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.25" quat="0 1 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.25" quat="0 1 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part qiutoukou__零件几何体_2 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="1 0 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="1 0 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part liangan2__零件几何体 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.125" quat="0 -0 0 1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.125" quat="0 -0 0 1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <!-- Frame closing_3_1 -->
+          <site group="3" name="closing_3_1" pos="-0 -0 0.25" quat="0 1 0 -0"/>
+        </body>
+        <!-- Link lianganzujian2__1_2 -->
+        <body name="lianganzujian2__1_2" pos="0.18 -0 0.06105" quat="0.647349 -0.61742 -0.313431 0.318581">
+          <!-- Joint from yaobizujian2__1 to lianganzujian2__1_2 -->
+          <joint axis="0 0 1" name="passive6" type="ball"/>
+          <inertial pos="-0 -0 0.125" mass="0.0212" fullinertia="8.56127e-05 8.56127e-05 2.12e-07 0 0 -0"/>
+          <!-- Part qiutoukou__零件几何体_3 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.25" quat="0 1 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.25" quat="0 1 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part qiutoukou__零件几何体_4 -->
+          <geom type="mesh" class="visual" pos="0 -0 0" quat="1 0 -0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="0 -0 0" quat="1 0 -0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part liangan2__零件几何体_2 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.125" quat="0 0 -0 -1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.125" quat="0 0 -0 -1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <!-- Frame closing_2_1 -->
+          <site group="3" name="closing_2_1" pos="-0 -0 0.25" quat="0 1 0 0"/>
+        </body>
+      </body>
+      <!-- Link yaobizujian2__1_2 -->
+      <body name="yaobizujian2__1_2" pos="0.0246 0.307852 0.0839805" quat="0.707076 -0.00659878 -0.707076 0.00659878">
+        <!-- Joint from top_plate_par to yaobizujian2__1_2 -->
+        <joint axis="0 0 1" name="delta_joint2" type="hinge"/>
+        <inertial pos="0.0847757 -0.0214444 0.0245567" mass="0.0346" fullinertia="2.45633e-05 0.000106274 9.43471e-05 4.8729e-07 -1.39678e-07 3.8007e-08"/>
+        <!-- Part qiutoudianpian__零件几何体_5 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.01685" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.01685" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part qiutou__零件几何体_3 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.06105" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.06105" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_6 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.0561" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.0561" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part qiutou__零件几何体_4 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.0119" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.0119" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_7 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.0069" quat="0.122788 0.122788 -0.696364 -0.696364" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.0069" quat="0.122788 0.122788 -0.696364 -0.696364" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part yaobi2__零件几何体_2 -->
+        <geom type="mesh" class="visual" pos="0 0 0.0246" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="yaobi2__零件几何体" material="yaobi2__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0 0 0.0246" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="yaobi2__零件几何体" material="yaobi2__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_8 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.06605" quat="0.696364 0.696364 0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.06605" quat="0.696364 0.696364 0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Link lianganzujian2__1_3 -->
+        <body name="lianganzujian2__1_3" pos="0.18 -0 -0.0119" quat="0.177222 0.453333 -0.544722 -0.682905">
+          <!-- Joint from yaobizujian2__1_2 to lianganzujian2__1_3 -->
+          <joint axis="0 0 1" name="passive1" type="ball"/>
+          <inertial pos="-0 -0 0.125" mass="0.0212" fullinertia="8.56127e-05 8.56127e-05 2.12e-07 0 0 0"/>
+          <!-- Part qiutoukou__零件几何体_5 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.25" quat="0 -1 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.25" quat="0 -1 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part qiutoukou__零件几何体_6 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="1 -0 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="1 -0 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part liangan2__零件几何体_3 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.125" quat="0 0 0 -1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.125" quat="0 0 0 -1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <!-- Link pingtaizujian2__1 -->
+          <body name="pingtaizujian2__1" pos="-0 -0 0.25" quat="1 0 0 -0">
+            <!-- Joint from lianganzujian2__1_3 to pingtaizujian2__1 -->
+            <joint axis="0 0 1" name="passive7" type="ball"/>
+            <inertial pos="-0.0014157 0.0399129 0.0473057" mass="0.3332" fullinertia="0.000134897 0.000126832 0.000130568 4.82048e-06 -7.85986e-06 -3.67244e-06"/>
+            <!-- Part qiutoudianpian__零件几何体_9 -->
+            <geom type="mesh" class="visual" pos="0.0243108 0.0807384 0.0814277" quat="0.650969 -0.14078 -0.442897 0.600218" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0243108 0.0807384 0.0814277" quat="0.650969 -0.14078 -0.442897 0.600218" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part jihaobizhijia__零件几何体 -->
+            <geom type="mesh" class="visual" pos="0.00493877 0.042882 0.0424646" quat="0.650969 -0.14078 -0.442898 0.600219" mesh="jihaobizhijia__零件几何体" material="jihaobizhijia__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.00493877 0.042882 0.0424646" quat="0.650969 -0.14078 -0.442898 0.600219" mesh="jihaobizhijia__零件几何体" material="jihaobizhijia__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_10 -->
+            <geom type="mesh" class="visual" pos="0.0294879 -0.0144765 0.0298275" quat="0.263647 -0.343369 -0.31317 0.845288" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0294879 -0.0144765 0.0298275" quat="0.263647 -0.343369 -0.31317 0.845288" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_11 -->
+            <geom type="mesh" class="visual" pos="-0.0235988 0.0982345 0.0292715" quat="0.650969 -0.14078 -0.442897 0.600218" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.0235988 0.0982345 0.0292715" quat="0.650969 -0.14078 -0.442897 0.600218" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutou__零件几何体_5 -->
+            <geom type="mesh" class="visual" pos="0 0 0" quat="0.19432 0.453951 0.09953 -0.863865" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0 0 0" quat="0.19432 0.453951 0.09953 -0.863865" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <!-- Part qiutou__零件几何体_6 -->
+            <geom type="mesh" class="visual" pos="0.0275617 0.0795512 0.0849667" quat="0.650969 -0.14078 -0.442898 0.600219" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0275617 0.0795512 0.0849667" quat="0.650969 -0.14078 -0.442898 0.600219" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <!-- Part qiutou__零件几何体_7 -->
+            <geom type="mesh" class="visual" pos="0.047467 0.0373469 0.0852106" quat="0.845289 0.313171 -0.343367 -0.263646" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.047467 0.0373469 0.0852106" quat="0.845289 0.313171 -0.343367 -0.263646" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_12 -->
+            <geom type="mesh" class="visual" pos="0.0308454 0.078352 0.0885415" quat="0.600219 0.442899 -0.140779 -0.650968" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0308454 0.078352 0.0885415" quat="0.600219 0.442899 -0.140779 -0.650968" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_13 -->
+            <geom type="mesh" class="visual" pos="0.0463137 0.0340228 0.0816581" quat="0.263647 -0.343368 -0.31317 0.845289" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0463137 0.0340228 0.0816581" quat="0.263647 -0.343368 -0.31317 0.845289" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutou__零件几何体_8 -->
+            <geom type="mesh" class="visual" pos="-0.0203479 0.0970473 0.0328106" quat="0.650969 -0.14078 -0.442897 0.600218" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.0203479 0.0970473 0.0328106" quat="0.650969 -0.14078 -0.442897 0.600218" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <!-- Part pingtai2__零件几何体 -->
+            <geom type="mesh" class="visual" pos="0.0090397 0.0447981 0.0393404" quat="0.650969 -0.14078 -0.442898 0.600219" mesh="pingtai2__零件几何体" material="pingtai2__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0090397 0.0447981 0.0393404" quat="0.650969 -0.14078 -0.442898 0.600219" mesh="pingtai2__零件几何体" material="pingtai2__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_14 -->
+            <geom type="mesh" class="visual" pos="0.0486087 0.0406378 0.0887275" quat="0.845289 0.313171 -0.343367 -0.263646" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0486087 0.0406378 0.0887275" quat="0.845289 0.313171 -0.343367 -0.263646" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_15 -->
+            <geom type="mesh" class="visual" pos="-0.0289745 0.0615174 -0.000303465" quat="0.19432 0.453951 0.09953 -0.863865" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.0289745 0.0615174 -0.000303465" quat="0.19432 0.453951 0.09953 -0.863865" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_16 -->
+            <geom type="mesh" class="visual" pos="0.00210917 -0.0044781 2.20905e-05" quat="0.19432 0.453951 0.09953 -0.863865" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.00210917 -0.0044781 2.20905e-05" quat="0.19432 0.453951 0.09953 -0.863865" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutou__零件几何体_9 -->
+            <geom type="mesh" class="visual" pos="0.0306411 -0.0111524 0.03338" quat="0.845289 0.31317 -0.343368 -0.263646" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0306411 -0.0111524 0.03338" quat="0.845289 0.31317 -0.343368 -0.263646" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_17 -->
+            <geom type="mesh" class="visual" pos="-0.0332142 0.0705188 -0.00034787" quat="0.863867 0.0995291 -0.453947 0.19432" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.0332142 0.0705188 -0.00034787" quat="0.863867 0.0995291 -0.453947 0.19432" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_18 -->
+            <geom type="mesh" class="visual" pos="0.0317828 -0.00786149 0.036897" quat="0.845289 0.313171 -0.343367 -0.263646" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="0.0317828 -0.00786149 0.036897" quat="0.845289 0.313171 -0.343367 -0.263646" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_19 -->
+            <geom type="mesh" class="visual" pos="-0.0170641 0.0958481 0.0363854" quat="0.600218 0.442897 -0.14078 -0.650969" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.0170641 0.0958481 0.0363854" quat="0.600218 0.442897 -0.14078 -0.650969" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutoudianpian__零件几何体_20 -->
+            <geom type="mesh" class="visual" pos="-0.00213048 0.00452334 -2.23136e-05" quat="0.863865 0.0995297 -0.45395 0.19432" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.00213048 0.00452334 -2.23136e-05" quat="0.863865 0.0995297 -0.45395 0.19432" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+            <!-- Part qiutou__零件几何体_10 -->
+            <geom type="mesh" class="visual" pos="-0.031105 0.0660407 -0.000325779" quat="0.863867 0.0995291 -0.453947 0.19432" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <geom type="mesh" class="collision" pos="-0.031105 0.0660407 -0.000325779" quat="0.863867 0.0995291 -0.453947 0.19432" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+            <!-- Frame closing_1_2 -->
+            <site group="3" name="closing_1_2" pos="-0.031105 0.0660407 -0.000325779" quat="0.453947 -0.19432 0.863867 0.0995291"/>
+            <!-- Frame closing_2_2 -->
+            <site group="3" name="closing_2_2" pos="0.0306411 -0.0111524 0.03338" quat="0.31317 -0.845289 0.263646 -0.343368"/>
+            <!-- Frame closing_3_2 -->
+            <site group="3" name="closing_3_2" pos="0.047467 0.0373469 0.0852106" quat="0.343367 0.263646 0.845289 0.313171"/>
+            <!-- Frame closing_4_2 -->
+            <site group="3" name="closing_4_2" pos="0.0275617 0.0795512 0.0849667" quat="0.412722 0.0358856 0.884723 0.21363"/>
+            <!-- Frame closing_5_2 -->
+            <site group="3" name="closing_5_2" pos="-0.0203479 0.0970473 0.0328106" quat="0.412722 0.0358862 0.884723 0.213629"/>
+          </body>
+        </body>
+        <!-- Link lianganzujian2__1_4 -->
+        <body name="lianganzujian2__1_4" pos="0.18 -0 0.06105" quat="0.283391 0.361095 -0.609707 -0.646186">
+          <!-- Joint from yaobizujian2__1_2 to lianganzujian2__1_4 -->
+          <joint axis="0 0 1" name="passive2" type="ball"/>
+          <inertial pos="-0 -0 0.125" mass="0.0212" fullinertia="8.56127e-05 8.56127e-05 2.12e-07 -0 0 0"/>
+          <!-- Part qiutoukou__零件几何体_7 -->
+          <geom type="mesh" class="visual" pos="-1e-12 -0 0.25" quat="0 -1 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-1e-12 -0 0.25" quat="0 -1 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part qiutoukou__零件几何体_8 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0" quat="1 0 -0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0" quat="1 0 -0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part liangan2__零件几何体_4 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.125" quat="0 0 0 -1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.125" quat="0 0 0 -1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <!-- Frame closing_1_1 -->
+          <site group="3" name="closing_1_1" pos="-1e-12 -0 0.25" quat="0 -1 0 -0"/>
+        </body>
+      </body>
+      <!-- Link yaobizujian2__1_3 -->
+      <body name="yaobizujian2__1_3" pos="-0.0859122 0.307852 -0.0222153" quat="0.257959 0.0786645 0.962717 0.0210781">
+        <!-- Joint from top_plate_par to yaobizujian2__1_3 -->
+        <joint axis="0 0 1" name="delta_joint3" type="hinge"/>
+        <inertial pos="0.0847757 -0.0214444 0.0245567" mass="0.0346" fullinertia="2.45633e-05 0.000106274 9.43471e-05 4.8729e-07 -1.39678e-07 3.8007e-08"/>
+        <!-- Part qiutoudianpian__零件几何体_21 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.01685" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.01685" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part qiutou__零件几何体_11 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.06105" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.06105" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_22 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.0561" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.0561" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part qiutou__零件几何体_12 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.0119" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.0119" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="qiutou__零件几何体" material="qiutou__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_23 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 -0.0069" quat="0.122788 0.122788 -0.696364 -0.696364" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 -0.0069" quat="0.122788 0.122788 -0.696364 -0.696364" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Part yaobi2__零件几何体_3 -->
+        <geom type="mesh" class="visual" pos="0 0 0.0246" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="yaobi2__零件几何体" material="yaobi2__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0 0 0.0246" quat="0.696364 -0.696364 -0.122788 0.122788" mesh="yaobi2__零件几何体" material="yaobi2__零件几何体_material"/>
+        <!-- Part qiutoudianpian__零件几何体_24 -->
+        <geom type="mesh" class="visual" pos="0.18 -0 0.06605" quat="0.696364 0.696364 0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <geom type="mesh" class="collision" pos="0.18 -0 0.06605" quat="0.696364 0.696364 0.122788 0.122788" mesh="qiutoudianpian__零件几何体" material="qiutoudianpian__零件几何体_material"/>
+        <!-- Link lianganzujian2__1_5 -->
+        <body name="lianganzujian2__1_5" pos="0.18 -0 -0.0119" quat="0.310862 0.319474 -0.64518 -0.620519">
+          <!-- Joint from yaobizujian2__1_3 to lianganzujian2__1_5 -->
+          <joint axis="0 0 1" name="passive3" type="ball"/>
+          <inertial pos="-0 -0 0.125" mass="0.0212" fullinertia="8.56127e-05 8.56127e-05 2.12e-07 -0 -0 0"/>
+          <!-- Part qiutoukou__零件几何体_9 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.25" quat="0 -1 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.25" quat="0 -1 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part qiutoukou__零件几何体_10 -->
+          <geom type="mesh" class="visual" pos="0 0 0" quat="1 -0 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="0 0 0" quat="1 -0 0 0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part liangan2__零件几何体_5 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.125" quat="0 0 -0 1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.125" quat="0 0 -0 1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <!-- Frame closing_5_1 -->
+          <site group="3" name="closing_5_1" pos="-0 -0 0.25" quat="0 -1 0 0"/>
+        </body>
+        <!-- Link lianganzujian2__1_6 -->
+        <body name="lianganzujian2__1_6" pos="0.18 -0 0.06105" quat="0.310757 0.319583 -0.645126 -0.620571">
+          <!-- Joint from yaobizujian2__1_3 to lianganzujian2__1_6 -->
+          <joint axis="0 0 1" name="passive4" type="ball"/>
+          <inertial pos="-0 -0 0.125" mass="0.0212" fullinertia="8.56127e-05 8.56127e-05 2.12e-07 0 -0 0"/>
+          <!-- Part qiutoukou__零件几何体_11 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.25" quat="0 -1 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.25" quat="0 -1 0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part qiutoukou__零件几何体_12 -->
+          <geom type="mesh" class="visual" pos="0 -0 0" quat="1 -0 -0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="0 -0 0" quat="1 -0 -0 -0" mesh="qiutoukou__零件几何体" material="qiutoukou__零件几何体_material"/>
+          <!-- Part liangan2__零件几何体_6 -->
+          <geom type="mesh" class="visual" pos="-0 -0 0.125" quat="0 0 -0 1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <geom type="mesh" class="collision" pos="-0 -0 0.125" quat="0 0 -0 1" mesh="liangan2__零件几何体" material="liangan2__零件几何体_material"/>
+          <!-- Frame closing_4_1 -->
+          <site group="3" name="closing_4_1" pos="-0 -0 0.25" quat="0 -1 0 -0"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <asset>
+    <mesh file="wj_fdp0_0010__manifold_solid_brep__123991.stl"/>
+    <mesh file="m20x20__manifold_solid_brep__92281.stl"/>
+    <mesh file="support_leg_par.stl"/>
+    <mesh file="arm_connector_par_2.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_3__2.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0__2.stl"/>
+    <mesh file="arm_connector_par_3.stl"/>
+    <mesh file="jihaobizhijia__零件几何体.stl"/>
+    <mesh file="wj_wk00_0018__manifold_solid_brep__72444.stl"/>
+    <mesh file="propeller_par__fillet1_2.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0.stl"/>
+    <mesh file="lower_leg_mounting_clamp_par_1.stl"/>
+    <mesh file="casing_cover_par_5.stl"/>
+    <mesh file="3pin_1__manifold_solid_brep__123012.stl"/>
+    <mesh file="main_arm_par_1.stl"/>
+    <mesh file="wj_wk00_00xx__manifold_solid_brep__91483.stl"/>
+    <mesh file="choucheng__manifold_solid_brep__2615.stl"/>
+    <mesh file="casing_cover_par_4.stl"/>
+    <mesh file="casing_cover_par_1.stl"/>
+    <mesh file="motor_casing__par_3.stl"/>
+    <mesh file="landing_split_par_3.stl"/>
+    <mesh file="arm_connector_par_5.stl"/>
+    <mesh file="landing_split_par_2.stl"/>
+    <mesh file="landing_split_par_1.stl"/>
+    <mesh file="arm_connector_par_4.stl"/>
+    <mesh file="casing_cover_par_3.stl"/>
+    <mesh file="support_leg_par_2.stl"/>
+    <mesh file="qiutou__零件几何体.stl"/>
+    <mesh file="paizhing2_54__manifold_solid_brep__123687.stl"/>
+    <mesh file="landing_pipe_par_1.stl"/>
+    <mesh file="qiutoudianpian__零件几何体.stl"/>
+    <mesh file="duojianzhuangjia2__零件几何体.stl"/>
+    <mesh file="liangan2__零件几何体.stl"/>
+    <mesh file="support_leg_par_1.stl"/>
+    <mesh file="motor_casing__par_5.stl"/>
+    <mesh file="support_leg_par_3.stl"/>
+    <mesh file="main_arm_par_2.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_3.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_1.stl"/>
+    <mesh file="lower_leg_mounting_clamp_par_3.stl"/>
+    <mesh file="pingtai2__零件几何体.stl"/>
+    <mesh file="mid_ke___manifold_solid_brep__1569.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_5__2.stl"/>
+    <mesh file="casing_cover_par_2.stl"/>
+    <mesh file="landing_split_par.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_1__2.stl"/>
+    <mesh file="top_plate_par.stl"/>
+    <mesh file="motor_casing__par.stl"/>
+    <mesh file="propeller_par__fillet1_3.stl"/>
+    <mesh file="propeller_par__fillet1_1.stl"/>
+    <mesh file="outputgear__manifold_solid_brep__25524.stl"/>
+    <mesh file="casing_cover_par.stl"/>
+    <mesh file="mainpcb__manifold_solid_brep__120650.stl"/>
+    <mesh file="propeller_par__fillet1.stl"/>
+    <mesh file="qiutoukou__零件几何体.stl"/>
+    <mesh file="lower_leg_mounting_clamp_par_2.stl"/>
+    <mesh file="propeller_par__fillet1_4.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_5.stl"/>
+    <mesh file="landing_pipe_par.stl"/>
+    <mesh file="pcb_a__manifold_solid_brep__119537.stl"/>
+    <mesh file="propeller_par__fillet1_5.stl"/>
+    <mesh file="main_arm_par_3.stl"/>
+    <mesh file="arm_connector_par.stl"/>
+    <mesh file="arm_connector_par_1.stl"/>
+    <mesh file="lower_leg_mounting_clamp_par.stl"/>
+    <mesh file="main_arm_par.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_4.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_2.stl"/>
+    <mesh file="main_arm_par_5.stl"/>
+    <mesh file="wj_bb00_0070_25t__manifold_solid_brep__108613.stl"/>
+    <mesh file="motor_casing__par_1.stl"/>
+    <mesh file="main_arm_par_4.stl"/>
+    <mesh file="yaobi2__零件几何体.stl"/>
+    <mesh file="wj_bb00_0071__manifold_solid_brep__117832.stl"/>
+    <mesh file="mf85zz__manifold_solid_brep__109318.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_4__2.stl"/>
+    <mesh file="bottom_plate_par.stl"/>
+    <mesh file="16s_dc_maxxon_motor_par__0_2__2.stl"/>
+    <mesh file="motor_casing__par_2.stl"/>
+    <mesh file="motor_casing__par_4.stl"/>
+    <material name="lower_leg_mounting_clamp_par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_1_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="support_leg_par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="lower_leg_mounting_clamp_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="landing_pipe_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="casing_cover_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="landing_split_par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="casing_cover_par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="top_plate_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="landing_split_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="landing_split_par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="motor_casing__par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="arm_connector_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_2_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="motor_casing__par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_4_material" rgba="0.831373 0.85098 0.858824 1"/>
+    <material name="casing_cover_par_4_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="landing_split_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="lower_leg_mounting_clamp_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="motor_casing__par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="support_leg_par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="casing_cover_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_5_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="support_leg_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_2__2_material" rgba="0.831373 0.85098 0.858824 1"/>
+    <material name="arm_connector_par_5_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="arm_connector_par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="main_arm_par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_5__2_material" rgba="0.831373 0.85098 0.858824 1"/>
+    <material name="motor_casing__par_5_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="main_arm_par_4_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="casing_cover_par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_4__2_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="motor_casing__par_4_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_1__2_material" rgba="0.831373 0.85098 0.858824 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="landing_pipe_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_3_material" rgba="0.831373 0.85098 0.858824 1"/>
+    <material name="main_arm_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0_3__2_material" rgba="0.752941 0.752941 0.752941 1"/>
+    <material name="motor_casing__par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="arm_connector_par_4_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="main_arm_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="bottom_plate_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="arm_connector_par_1_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="lower_leg_mounting_clamp_par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="16s_dc_maxxon_motor_par__0__2_material" rgba="0.831373 0.85098 0.858824 1"/>
+    <material name="main_arm_par_3_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="arm_connector_par_2_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="support_leg_par_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="casing_cover_par_5_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="main_arm_par_5_material" rgba="0.505882 0.533333 0.54902 1"/>
+    <material name="duojianzhuangjia2__零件几何体_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="wj_bb00_0070_25t__manifold_solid_brep__108613_material" rgba="0.768627 0.886275 0.952941 1"/>
+    <material name="wj_wk00_0018__manifold_solid_brep__72444_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="choucheng__manifold_solid_brep__2615_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="outputgear__manifold_solid_brep__25524_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="wj_fdp0_0010__manifold_solid_brep__123991_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="wj_wk00_00xx__manifold_solid_brep__91483_material" rgba="0.498039 0.498039 0.498039 1"/>
+    <material name="m20x20__manifold_solid_brep__92281_material" rgba="0.972549 0.529412 0.00392157 1"/>
+    <material name="mf85zz__manifold_solid_brep__109318_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="wj_bb00_0071__manifold_solid_brep__117832_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="pcb_a__manifold_solid_brep__119537_material" rgba="0.972549 0.529412 0.00392157 1"/>
+    <material name="3pin_1__manifold_solid_brep__123012_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="mainpcb__manifold_solid_brep__120650_material" rgba="0.768627 0.886275 0.952941 1"/>
+    <material name="paizhing2_54__manifold_solid_brep__123687_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="mid_ke___manifold_solid_brep__1569_material" rgba="0.498039 0.498039 0.498039 1"/>
+    <material name="propeller_par__fillet1_5_material" rgba="1 1 1 1"/>
+    <material name="propeller_par__fillet1_material" rgba="1 1 1 1"/>
+    <material name="propeller_par__fillet1_4_material" rgba="1 1 1 1"/>
+    <material name="propeller_par__fillet1_2_material" rgba="1 1 1 1"/>
+    <material name="propeller_par__fillet1_1_material" rgba="1 1 1 1"/>
+    <material name="propeller_par__fillet1_3_material" rgba="1 1 1 1"/>
+    <material name="qiutoudianpian__零件几何体_material" rgba="0.647059 0.647059 0.647059 1"/>
+    <material name="qiutou__零件几何体_material" rgba="0.231373 0.380392 0.705882 1"/>
+    <material name="yaobi2__零件几何体_material" rgba="0.615686 0.811765 0.929412 1"/>
+    <material name="qiutoukou__零件几何体_material" rgba="0.498039 0.498039 0.498039 1"/>
+    <material name="liangan2__零件几何体_material" rgba="0.980392 0.713725 0.00392157 1"/>
+    <material name="jihaobizhijia__零件几何体_material" rgba="0.917647 0.917647 0.917647 1"/>
+    <material name="pingtai2__零件几何体_material" rgba="0.768627 0.886275 0.952941 1"/>
+  </asset>
+  <actuator>
+    <position class="nchex_M_true" name="joint1" joint="joint1"/>
+    <position class="nchex_M_true" name="joint2" joint="joint2"/>
+    <position class="nchex_M_true" name="joint3" joint="joint3"/>
+    <position class="nchex_M_true" name="joint4" joint="joint4"/>
+    <position class="nchex_M_true" name="joint5" joint="joint5"/>
+    <position class="nchex_M_true" name="joint6" joint="joint6"/>
+    <position class="nchex_M_true" name="delta_joint1" joint="delta_joint1"/>
+    <position class="nchex_M_true" name="delta_joint2" joint="delta_joint2"/>
+    <position class="nchex_M_true" name="delta_joint3" joint="delta_joint3"/>
+  </actuator>
+  <equality>
+    <connect site1="closing_1_1" site2="closing_1_2"/>
+    <connect site1="closing_2_1" site2="closing_2_2"/>
+    <connect site1="closing_3_1" site2="closing_3_2"/>
+    <connect site1="closing_4_1" site2="closing_4_2"/>
+    <connect site1="closing_5_1" site2="closing_5_2"/>
+  </equality>
+</mujoco>

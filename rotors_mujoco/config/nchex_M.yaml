@@ -1,0 +1,52 @@
+scene: ../model/nchex_M/scene.xml
+body: nchex
+rotors:
+- joint: joint1
+  axis_sign: -1
+  spin: CW
+- joint: joint2
+  axis_sign: -1
+  spin: CCW
+- joint: joint3
+  axis_sign: -1
+  spin: CW
+- joint: joint4
+  axis_sign: -1
+  spin: CCW
+- joint: joint5
+  axis_sign: -1
+  spin: CW
+- joint: joint6
+  axis_sign: -1
+  spin: CCW
+velocity_gain: 1
+motor_defaults:
+  motor_constant: 8.54858e-06
+  moment_constant: 0.016
+  time_constant_up_s: 0.0125
+  time_constant_down_s: 0.025
+  rotor_drag_coefficient: 0.0001
+  rolling_moment_coefficient: 1.0e-06
+  rotor_velocity_slowdown_sim: 10
+  max_rot_velocity_rad_s: 1279
+P_pid:
+- joint: delta_joint1
+  actuator: delta_joint1
+  kp: 1
+  ki: 1.1
+  max_torque_nm: 12
+  integral_limit_nm: 6
+- joint: delta_joint2
+  actuator: delta_joint2
+  kp: 1
+  ki: 1.1
+  max_torque_nm: 12
+  integral_limit_nm: 6
+- joint: delta_joint3
+  actuator: delta_joint3
+  kp: 1
+  ki: 1.1
+  max_torque_nm: 12
+  integral_limit_nm: 6
+T_ctrl: []
+frames: []
