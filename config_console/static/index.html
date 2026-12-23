@@ -6,6 +6,7 @@
   <title>MuJoCo 配置台</title>
   <meta name="description" content="RotorS MuJoCo 的本地模型与仿真参数配置台">
   <link rel="stylesheet" href="/style.css">
+  <script src="/viewer.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -18,6 +19,7 @@
       <nav aria-label="配置页面">
         <button class="nav-item active" data-tab="simulation" type="button"><span class="nav-icon tune" aria-hidden="true"></span>仿真设置</button>
         <button class="nav-item" data-tab="model" type="button"><span class="nav-icon layers" aria-hidden="true"></span>机型参数</button>
+        <button class="nav-item" data-tab="zero" type="button"><span class="nav-icon compass" aria-hidden="true"></span>零位与轴线</button>
         <button class="nav-item" data-tab="import" type="button"><span class="nav-icon upload" aria-hidden="true"></span>导入模型</button>
       </nav>
       <div class="side-info">
@@ -41,6 +43,53 @@
           <code id="model-path" class="path-label"></code>
         </div>
         <div id="vehicle"></div>
+      </div>
+      <div id="zero" class="page" hidden>
+        <div class="page-heading">
+          <div><h1>零位与轴线</h1><p>高亮显示模型设计的 frame（site）轴线与世界坐标轴；调节绕关节转轴旋转的那根轴线与参考轴之间的夹角和旋转方向，保存写回 <code>joint ref</code>。</p></div>
+          <code id="zero-path" class="path-label"></code>
+        </div>
+        <div id="zero-workspace" class="zero-layout">
+          <section class="panel viewer-panel">
+            <div class="viewer-toolbar">
+              <div class="btn-group" role="group" aria-label="视角预设">
+                <button class="button small" type="button" data-view="iso">等轴</button>
+                <button class="button small" type="button" data-view="front">前</button>
+                <button class="button small" type="button" data-view="right">右</button>
+                <button class="button small" type="button" data-view="top">顶</button>
+                <button class="button small" type="button" data-view="focus">聚焦关节</button>
+                <button class="button small" type="button" data-view="reset">重置</button>
+              </div>
+              <div class="viewer-toggles">
+                <button id="toggle-world" class="button small active-toggle" type="button" aria-pressed="true">世界轴</button>
+                <button id="toggle-frames" class="button small active-toggle" type="button" aria-pressed="true">Frame轴</button>
+                <button id="toggle-closing" class="button small" type="button" aria-pressed="false">closing site</button>
+                <button id="toggle-axes" class="button small active-toggle" type="button" aria-pressed="true">关节轴</button>
+                <button id="toggle-xray" class="button small" type="button" aria-pressed="false">透视</button>
+                <button id="toggle-fullmesh" class="button small" type="button" aria-pressed="false">完整网格</button>
+              </div>
+            </div>
+            <div class="viewer-stage-wrap">
+              <div id="viewer-stage" class="viewer-stage" aria-label="三维模型预览"></div>
+              <div id="viewer-progress" class="viewer-progress" hidden></div>
+              <div id="viewer-badge" class="viewer-badge">正在准备预览…</div>
+            </div>
+            <div class="viewer-legend">
+              <span><i class="lg-bar" style="background:#dc2626"></i>X 轴</span>
+              <span><i class="lg-bar" style="background:#16a34a"></i>Y 轴</span>
+              <span><i class="lg-bar" style="background:#2563eb"></i>Z 轴</span>
+              <span><i class="lg-bar" style="background:#ea580c"></i>旋转轴线</span>
+              <span><i class="lg-bar" style="background:#0284c7"></i>参考轴</span>
+              <span><i class="lg-bar" style="background:#10b981"></i>目标预览</span>
+              <span><i class="lg-bar" style="background:#086e60"></i>关节转轴</span>
+              <span class="legend-tip">左键旋转 · 右键/Shift拖动平移 · 滚轮缩放</span>
+            </div>
+          </section>
+          <div class="zero-side">
+            <div id="zero-controls"></div>
+            <div id="axis-controls"></div>
+          </div>
+        </div>
       </div>
       <div id="import" class="page" hidden>
         <div class="page-heading">

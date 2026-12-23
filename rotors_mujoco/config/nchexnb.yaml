@@ -32,23 +32,28 @@ motor_defaults:
 P_pid:
 - joint: delta_joint1
   actuator: delta_joint1
-  kp: 1
-  ki: 1.1
+  kp: 280.0
+  ki: 20.0
+  kd: 5.7
   max_torque_nm: 12
-  integral_limit_nm: 6
+  integral_limit_nm: 0.6
 - joint: delta_joint2
   actuator: delta_joint2
-  kp: 1
-  ki: 1.1
+  kp: 280.0
+  ki: 20.0
+  kd: 5.7
   max_torque_nm: 12
-  integral_limit_nm: 6
+  integral_limit_nm: 0.6
 - joint: delta_joint3
   actuator: delta_joint3
-  kp: 1
-  ki: 1.1
+  kp: 280.0
+  ki: 20.0
+  kd: 5.7
   max_torque_nm: 12
-  integral_limit_nm: 6
+  integral_limit_nm: 0.6
 T_ctrl: []
 frames:
-- ROS_name: nchex_attitude
-  site: nchex_attitude
+- ROS_name: delta_base
+  site: delta.base
+- ROS_name: delta_ee
+  site: delta.ee

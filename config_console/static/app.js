@@ -17,11 +17,26 @@ let selector;
 let model;
 let timestep;
 let poseEdits = {};
+let jointRefEdits = {};
+let jointAxisFlips = {};
 let upload;
 let draft;
 let dirty = false;
 let busy = false;
 let tab = "simulation";
+// Zero-position & 3D axis viewer state
+let viewer = null;
+let viewerScene = null;
+let viewerLoadedKey = "";
+let viewerJoint = "";
+let viewerSolveEq = true;
+let viewerShowCad = false;
+let viewerArmAxis = "auto";
+let viewerRefAxis = "world:+Z";
+let viewerGoalDeg = 0;
+let viewerMeasure = null;
+let solveInFlight = false;
+let solveQueued = false;
 
 function element(tag, className = "", children = []) {
   const node = document.createElement(tag);
@@ -112,6 +127,7 @@ function error(message = "") {
 
 function openTab(name) {
   tab = name;
+  $("main").classList.toggle("wide-mode", name === "zero");
   for (const control of document.querySelectorAll("[data-tab]")) {
     const selected = control.dataset.tab === name;
     control.classList.toggle("active", selected);
@@ -120,6 +136,7 @@ function openTab(name) {
     $(control.dataset.tab).hidden = !selected;
   }
   status();
+  if (name === "zero") ensureViewerLoaded();
 }
 
 async function api(path, data) {
@@ -339,6 +356,8 @@ function renderVehicle() {
         model = structuredClone(saved.vehicle);
         timestep = saved.inventory.timestep;
         poseEdits = {};
+        jointRefEdits = {};
+        jointAxisFlips = {};
         renderGeneral();
         openTab("import");
       })));
@@ -437,6 +456,8 @@ function renderUpload() {
           model = structuredClone(plan.vehicle);
           timestep = plan.inventory.timestep;
           poseEdits = {};
+          jointRefEdits = {};
+          jointAxisFlips = {};
           dirty = false;
           renderGeneral();
           renderVehicle();
@@ -461,6 +482,8 @@ function useState(state) {
   model = structuredClone(state.vehicle);
   timestep = state.inventory.timestep;
   poseEdits = {};
+  jointRefEdits = {};
+  jointAxisFlips = {};
   draft = null;
   dirty = false;
   $("connection").textContent = "已连接本地工程";
@@ -468,6 +491,8 @@ function useState(state) {
   renderGeneral();
   renderVehicle();
   renderUpload();
+  if (tab === "zero") ensureViewerLoaded(true);
+  else if (viewerScene && viewerLoadedKey !== state.config + ":" + state.modelRevision) viewerLoadedKey = "";
 }
 
 function allowDiscard() {
@@ -485,7 +510,11 @@ $("reload").addEventListener("click", () => {
   if (allowDiscard()) refresh(saved?.config);
 });
 $("save").addEventListener("click", () => action(async () => {
-  const common = {vehicle: model, timestep, initialPose: poseEdits, selectorRevision: saved.selectorRevision};
+  const common = {
+    vehicle: model, timestep, initialPose: poseEdits,
+    jointRefs: jointRefEdits, jointAxisFlips,
+    selectorRevision: saved.selectorRevision,
+  };
   if (draft && !draft.confirmed) throw new Error("请先确认已核对桨序、旋向和推力轴。");
   const state = draft
     ? await api("/api/import/finish", {...common, ...draft.values,
@@ -518,11 +547,585 @@ for (const control of document.querySelectorAll("[data-tab]")) {
       error("请先保存导入的模型，或在机型参数页返回导入。");
       return;
     }
+    if (control.dataset.tab === "zero" && draft) {
+      error("请先保存导入的模型，再进入零位与轴线调节。");
+      return;
+    }
     error();
     if (control.dataset.tab === "simulation" && saved) renderGeneral();
     if (control.dataset.tab === "model" && saved) renderVehicle();
     openTab(control.dataset.tab);
   });
+}
+
+// ---------- Zero-position & Axis Alignment View ----------
+
+const radToDeg = (r) => (r * 180) / Math.PI;
+const degToRad = (d) => (d * Math.PI) / 180;
+const fmtNum = (n, digits = 3) => (Number.isFinite(n) ? Number(n.toFixed(digits)).toString() : "—");
+const fmtDeg = (n, digits = 3) => (Number.isFinite(n) ? n.toFixed(digits) + "°" : "—");
+
+function initViewerIfNeeded() {
+  if (viewer || typeof window.JointViewer !== "function") return viewer;
+  viewer = new window.JointViewer($("viewer-stage"), {
+    onProgress: (done, total) => {
+      const el = $("viewer-progress");
+      if (!total || done >= total) {
+        el.hidden = true;
+      } else {
+        el.hidden = false;
+        el.textContent = `正在加载网格 ${done}/${total}…`;
+      }
+    },
+    onMeasure: (meas) => {
+      viewerMeasure = meas;
+      renderAngleReadout();
+    },
+  });
+  for (const btn of document.querySelectorAll("[data-view]")) {
+    btn.addEventListener("click", () => viewer?.setViewPreset(btn.dataset.view));
+  }
+  const bindToggle = (id, prop, invert = false) => {
+    $(id).addEventListener("click", (e) => {
+      if (!viewer) return;
+      viewer[prop] = !viewer[prop];
+      const active = invert ? !viewer[prop] : viewer[prop];
+      e.currentTarget.setAttribute("aria-pressed", String(active));
+      e.currentTarget.classList.toggle("active-toggle", active);
+      viewer.requestRender();
+    });
+  };
+  bindToggle("toggle-world", "showWorldAxes");
+  bindToggle("toggle-frames", "showFrames");
+  $("toggle-closing").addEventListener("click", (e) => {
+    if (!viewer) return;
+    viewer.hideClosingSites = !viewer.hideClosingSites;
+    const active = !viewer.hideClosingSites;
+    e.currentTarget.setAttribute("aria-pressed", String(active));
+    e.currentTarget.classList.toggle("active-toggle", active);
+    viewer.requestRender();
+    renderAxisControls();
+  });
+  bindToggle("toggle-axes", "showJointAxes");
+  bindToggle("toggle-xray", "xray");
+  $("toggle-fullmesh").addEventListener("click", (e) => {
+    if (!viewer) return;
+    const next = viewer.quality === "full" ? "preview" : "full";
+    viewer.setQuality(next);
+    const active = next === "full";
+    e.currentTarget.setAttribute("aria-pressed", String(active));
+    e.currentTarget.classList.toggle("active-toggle", active);
+  });
+  return viewer;
+}
+
+function jointMetaByName(name) {
+  return viewerScene?.joints?.find((j) => j.name === name) ?? null;
+}
+
+function currentRefRad(name) {
+  if (Object.hasOwn(jointRefEdits, name)) return jointRefEdits[name];
+  return jointMetaByName(name)?.refRad ?? 0;
+}
+
+function currentRefMap() {
+  const out = {};
+  if (!viewerScene) return out;
+  for (const j of viewerScene.joints) {
+    if (Object.hasOwn(jointRefEdits, j.name)) out[j.name] = jointRefEdits[j.name];
+  }
+  return out;
+}
+
+function currentFlipMap() {
+  const out = {};
+  if (!viewerScene) return out;
+  for (const j of viewerScene.joints) {
+    if (jointAxisFlips[j.name]) out[j.name] = true;
+  }
+  return out;
+}
+
+function setJointFlip(name, flipped) {
+  const meta = jointMetaByName(name);
+  if (!meta || !meta.editable) return;
+  if (flipped) jointAxisFlips[name] = true;
+  else delete jointAxisFlips[name];
+  dirty = Object.keys(jointRefEdits).length > 0 || Object.keys(jointAxisFlips).length > 0 || dirty;
+  status();
+  renderZeroControls();
+  scheduleViewerSolve();
+}
+
+function currentTestAngles() {
+  if (!viewerShowCad || !viewerScene) return {};
+  const out = {};
+  for (const j of viewerScene.joints) {
+    out[j.name] = currentRefRad(j.name);
+  }
+  return out;
+}
+
+function setJointRef(name, rad) {
+  const meta = jointMetaByName(name);
+  if (!meta || !meta.editable || !Number.isFinite(rad)) return;
+  if (Math.abs(rad - meta.refRad) < 1e-9) {
+    delete jointRefEdits[name];
+  } else {
+    jointRefEdits[name] = rad;
+  }
+  dirty = Object.keys(jointRefEdits).length > 0 || dirty;
+  status();
+  syncZeroInputs();
+  scheduleViewerSolve();
+}
+
+function updateSolverBadge(pose) {
+  const badge = $("viewer-badge");
+  if (!badge) return;
+  badge.classList.remove("warn", "ok");
+  if (!viewerScene) {
+    badge.textContent = "未加载模型";
+    return;
+  }
+  if (pose?.note === "fk_fallback" || !viewerScene.solverAvailable) {
+    badge.classList.add("warn");
+    badge.textContent = viewerScene.solverError
+      ? "FK 预览（求解器不可用: " + viewerScene.solverError.slice(0, 60) + "）"
+      : "FK 预览（未连接 MuJoCo 求解器）";
+    return;
+  }
+  const neq = pose?.neq ?? viewerScene.equality?.length ?? 0;
+  if (neq === 0) {
+    badge.classList.add("ok");
+    badge.textContent = "MuJoCo 4.0.1 运动学预览 · 开链（无闭链约束）";
+  } else if (!viewerSolveEq) {
+    badge.classList.add("warn");
+    badge.textContent = `闭链求解已暂停（${neq} 个约束）`;
+  } else if (pose?.converged) {
+    badge.classList.add("ok");
+    const errMm = (pose.maxError || 0) * 1000;
+    badge.textContent = `MuJoCo 闭链已收敛 · ${neq} 约束 · 残差 ${errMm.toExponential(1)} mm (${pose.iterations || 0} 步)`;
+  } else {
+    badge.classList.add("warn");
+    const errMm = (pose?.maxError || 0) * 1000;
+    badge.textContent = `超出闭链可达范围 · 残差 ${errMm.toFixed(2)} mm`;
+  }
+}
+
+async function scheduleViewerSolve() {
+  if (!viewerScene || !viewer) return;
+  if (solveInFlight) {
+    solveQueued = true;
+    return;
+  }
+  solveInFlight = true;
+  try {
+    const pose = await api("/api/viewer/solve", {
+      config: viewerScene.config,
+      refOverrides: currentRefMap(),
+      testAngles: currentTestAngles(),
+      axisFlips: currentFlipMap(),
+      solveEq: viewerSolveEq,
+      warmStart: true,
+    });
+    if (pose?.ok) {
+      viewer.setPose(pose);
+      updateSolverBadge(pose);
+    }
+  } catch (err) {
+    error(err.message);
+  } finally {
+    solveInFlight = false;
+    if (solveQueued) {
+      solveQueued = false;
+      scheduleViewerSolve();
+    }
+  }
+}
+
+async function ensureViewerLoaded(force = false) {
+  if (!saved) return;
+  initViewerIfNeeded();
+  const key = saved.config + ":" + saved.modelRevision;
+  if (!force && viewerScene && viewerLoadedKey === key) {
+    viewer?.resize();
+    scheduleViewerSolve();
+    renderZeroControls();
+    renderAxisControls();
+    return;
+  }
+  $("zero-path").textContent = saved.config;
+  $("viewer-badge").textContent = "正在加载模型与 frame 轴线…";
+  $("viewer-badge").classList.remove("warn", "ok");
+  try {
+    const scene = await api("/api/viewer/scene?config=" + encodeURIComponent(saved.config));
+    const sameConfig = viewerScene && viewerScene.config === scene.config;
+    viewerScene = scene;
+    viewerLoadedKey = key;
+    if (!sameConfig) {
+      const preferred = scene.joints.find((j) => j.role === "pid") ||
+                        scene.joints.find((j) => j.role === "torque") ||
+                        scene.joints.find((j) => j.role === "other") ||
+                        scene.joints[0];
+      viewerJoint = preferred?.name || "";
+      viewerSolveEq = scene.equality.length > 0;
+      viewerArmAxis = "auto";
+      viewerRefAxis = "world:+Z";
+      viewerGoalDeg = 0;
+    } else if (!scene.joints.some((j) => j.name === viewerJoint)) {
+      viewerJoint = scene.joints[0]?.name || "";
+    }
+    viewer?.setScene(scene);
+    viewer?.setSelectedJoint(viewerJoint);
+    viewer?.setAxisSelection(viewerArmAxis, viewerRefAxis, viewerGoalDeg);
+    updateSolverBadge(scene.pose);
+    renderZeroControls();
+    renderAxisControls();
+    viewer?.resize();
+    if (Object.keys(jointRefEdits).length > 0 || viewerShowCad) {
+      scheduleViewerSolve();
+    }
+  } catch (err) {
+    error(err.message);
+    $("viewer-badge").classList.add("warn");
+    $("viewer-badge").textContent = "模型加载失败";
+  }
+}
+
+function syncZeroInputs() {
+  const slider = $("zero-slider");
+  const degIn = $("zero-deg");
+  const radIn = $("zero-rad");
+  const refHint = $("zero-xml-ref");
+  if (!slider || !degIn || !radIn || !viewerJoint) return;
+  const refRad = currentRefRad(viewerJoint);
+  const cmdRad = -refRad;
+  const cmdDeg = radToDeg(cmdRad);
+  if (document.activeElement !== slider) slider.value = String(Math.max(Number(slider.min), Math.min(Number(slider.max), cmdDeg)));
+  if (document.activeElement !== degIn) degIn.value = fmtNum(cmdDeg, 3);
+  if (document.activeElement !== radIn) radIn.value = fmtNum(cmdRad, 5);
+  if (refHint) {
+    const meta = jointMetaByName(viewerJoint);
+    const flipped = Boolean(jointAxisFlips[viewerJoint]);
+    const effAxis = meta?.localAxis ? meta.localAxis.map((v) => fmtNum(flipped ? -v : v, 3)).join(" ") : "";
+    refHint.textContent = `实际写入 XML: ref = ${fmtNum(radToDeg(refRad), 3)}° (${fmtNum(refRad, 5)} rad)` +
+      (effAxis ? ` · axis = "${effAxis}"${flipped ? "（已反转）" : ""}` : "");
+  }
+  const chips = $("zero-mod-chips");
+  if (chips) renderModChips(chips);
+}
+
+function renderModChips(container) {
+  const names = [...new Set([...Object.keys(jointRefEdits), ...Object.keys(jointAxisFlips)])];
+  if (!names.length) {
+    container.replaceChildren(element("small", "muted", ["尚未修改任何关节零位或正反转。"]));
+    return;
+  }
+  const nodes = names.map((name) => {
+    const parts = [];
+    if (Object.hasOwn(jointRefEdits, name)) {
+      const refRad = jointRefEdits[name];
+      const cmdDeg = radToDeg(-refRad);
+      parts.push(`${cmdDeg >= 0 ? "+" : ""}${fmtDeg(cmdDeg, 2)} (ref ${fmtDeg(radToDeg(refRad), 2)})`);
+    }
+    if (jointAxisFlips[name]) parts.push("反转轴");
+    const chip = element("button", "mod-chip", [`${name}: ${parts.join(" · ")}`]);
+    chip.type = "button";
+    chip.title = "点击切换到该关节";
+    chip.addEventListener("click", () => {
+      viewerJoint = name;
+      viewer?.setSelectedJoint(name);
+      renderZeroControls();
+      renderAxisControls();
+    });
+    return chip;
+  });
+  container.replaceChildren(...nodes);
+}
+
+function renderZeroControls() {
+  const root = $("zero-controls");
+  if (!root || !viewerScene) {
+    if (root) root.replaceChildren();
+    return;
+  }
+  const roleLabel = { pid: "PID", torque: "力矩", rotor: "旋翼", other: "铰链" };
+  const body = element("div", "zero-body");
+
+  // Model switcher
+  const modelSelect = selectInput(saved.config, saved.models.map((item) => [item, modelName(item)]), (val) => {
+    if (!allowDiscard()) {
+      renderZeroControls();
+      return;
+    }
+    refresh(val);
+  });
+  body.append(field("切换机型", modelSelect));
+
+  // Joint selector
+  const choices = viewerScene.joints.map((j) => {
+    const mark = (Object.hasOwn(jointRefEdits, j.name) || jointAxisFlips[j.name]) ? " *" : "";
+    return [j.name, `${j.name} [${roleLabel[j.role] || "铰链"}]${mark}`];
+  });
+  const jSelect = selectInput(viewerJoint, choices, (val) => {
+    viewerJoint = val;
+    viewer?.setSelectedJoint(val);
+    renderZeroControls();
+    renderAxisControls();
+  }, viewerScene.joints.length ? undefined : "无可用旋转关节");
+  body.append(field("目标旋转关节", jSelect));
+
+  // Solver & preview toggles
+  const eqCount = viewerScene.equality.length;
+  const eqCheck = checkbox(
+    eqCount ? `启用 MuJoCo 闭链求解（${eqCount} 个约束）` : "MuJoCo 闭链求解（当前模型为开链）",
+    viewerSolveEq,
+    (val) => { viewerSolveEq = val; scheduleViewerSolve(); },
+  );
+  if (!eqCount) eqCheck.querySelector("input").disabled = true;
+  const cadToggle = element("div", "step-row", [
+    button("预览零位 (qpos=0)", () => { viewerShowCad = false; renderZeroControls(); scheduleViewerSolve(); },
+      "small" + (!viewerShowCad ? " active-toggle" : "")),
+    button("CAD 原始姿态", () => { viewerShowCad = true; renderZeroControls(); scheduleViewerSolve(); },
+      "small" + (viewerShowCad ? " active-toggle" : "")),
+  ]);
+  body.append(eqCheck, cadToggle);
+
+  const meta = jointMetaByName(viewerJoint);
+  if (meta) {
+    // Show θ = -ref (matches ROS2 joint_position_rad sign: + = 正转, - = 反转)
+    const refRad = currentRefRad(meta.name);
+    const cmdRad = -refRad;
+    const cmdDeg = radToDeg(cmdRad);
+    const minDeg = meta.limited && meta.rangeRad ? Math.max(-180, -radToDeg(meta.rangeRad[1]) - 60) : -180;
+    const maxDeg = meta.limited && meta.rangeRad ? Math.min(180, -radToDeg(meta.rangeRad[0]) + 60) : 180;
+
+    const slider = document.createElement("input");
+    slider.type = "range";
+    slider.id = "zero-slider";
+    slider.min = String(minDeg);
+    slider.max = String(maxDeg);
+    slider.step = "0.1";
+    slider.value = String(Math.max(minDeg, Math.min(maxDeg, cmdDeg)));
+    slider.disabled = !meta.editable;
+    slider.addEventListener("input", () => setJointRef(meta.name, -degToRad(Number(slider.value))));
+
+    const degIn = document.createElement("input");
+    degIn.type = "number";
+    degIn.id = "zero-deg";
+    degIn.step = "any";
+    degIn.value = fmtNum(cmdDeg, 3);
+    degIn.disabled = !meta.editable;
+    degIn.addEventListener("input", () => {
+      if (degIn.value === "" || !Number.isFinite(degIn.valueAsNumber)) return;
+      setJointRef(meta.name, -degToRad(degIn.valueAsNumber));
+    });
+
+    const radIn = document.createElement("input");
+    radIn.type = "number";
+    radIn.id = "zero-rad";
+    radIn.step = "any";
+    radIn.value = fmtNum(cmdRad, 5);
+    radIn.disabled = !meta.editable;
+    radIn.addEventListener("input", () => {
+      if (radIn.value === "" || !Number.isFinite(radIn.valueAsNumber)) return;
+      setJointRef(meta.name, -radIn.valueAsNumber);
+    });
+
+    const stepRow = element("div", "step-row", [-5, -1, -0.1, 0.1, 1, 5].map((delta) =>
+      button((delta > 0 ? "+" : "") + delta + "°", () => {
+        setJointRef(meta.name, currentRefRad(meta.name) - degToRad(delta));
+      }, "small")));
+
+    const flipped = Boolean(jointAxisFlips[meta.name]);
+    const effAxis = meta.localAxis.map((v) => fmtNum(flipped ? -v : v, 3)).join(" ");
+    const flipRow = field("发送角度正方向（修改 XML axis）", element("div", "step-row", [
+      button("默认方向 (+axis)", () => setJointFlip(meta.name, false),
+        "small" + (!flipped ? " active-toggle" : "")),
+      button("反转方向 (−axis)", () => setJointFlip(meta.name, true),
+        "small" + (flipped ? " active-toggle" : "")),
+    ]), `增大角度时，仿真中绕当前青色转轴按右手定则（逆时针）旋转。`);
+
+    const refHint = element("small", "muted");
+    refHint.id = "zero-xml-ref";
+    refHint.textContent = `实际写入 XML: ref = ${fmtNum(radToDeg(refRad), 3)}° (${fmtNum(refRad, 5)} rad) · axis = "${effAxis}"${flipped ? "（已反转）" : ""}`;
+
+    const infoLine = element("div", "chip-list", [
+      element("span", "joint-pill", [`刚体: ${meta.body}`]),
+      element("span", "joint-pill", [`XML原值: ${fmtDeg(radToDeg(-meta.refRad), 3)}`]),
+      element("span", "joint-pill", [`单位: ${viewerScene.compilerAngle === "degree" ? "°" : "rad"}`]),
+    ]);
+
+    const actions = element("div", "step-row", [
+      button("设为 0 (CAD 原位)", () => setJointRef(meta.name, 0), "small"),
+      button("恢复 XML 值", () => {
+        delete jointAxisFlips[meta.name];
+        setJointRef(meta.name, meta.refRad);
+        renderZeroControls();
+      }, "small"),
+      button("全部恢复", () => {
+        jointRefEdits = {};
+        jointAxisFlips = {};
+        renderZeroControls();
+        scheduleViewerSolve();
+        status();
+      }, "small dangerous"),
+    ]);
+
+    body.append(
+      infoLine,
+      flipRow,
+      element("div", "slider-row", [slider]),
+      stepRow,
+      element("div", "dual-num", [
+        element("label", "", ["关节角度 (°)  右拖角度增大", degIn]),
+        element("label", "", ["关节角度 (rad)", radIn]),
+      ]),
+      refHint,
+      actions,
+    );
+  }
+
+  const chips = element("div", "chip-list");
+  chips.id = "zero-mod-chips";
+  renderModChips(chips);
+  body.append(element("div", "", [element("small", "muted", ["待写入 robot.xml 的修改（点击下方保存配置生效）："]), chips]));
+
+  root.replaceChildren(panel("旋转关节零位与正反转 (joint ref / axis)", [body]));
+}
+
+function refAxisChoices() {
+  const groups = [{
+    label: "世界坐标轴 (world)",
+    items: ["+X", "+Y", "+Z", "-X", "-Y", "-Z"].map((ax) => [`world:${ax}`, `world  ${ax}`]),
+  }];
+  if (viewerScene?.sites?.length) {
+    const sites = viewerScene.sites.filter((s) => !(viewer?.hideClosingSites && s.name.startsWith("closing_")));
+    const ordered = [...sites].sort((a, b) => Number(a.name.startsWith("closing_")) - Number(b.name.startsWith("closing_")));
+    for (const s of ordered) {
+      const display = s.alias ? `${s.alias} (${s.name})` : s.name;
+      groups.push({
+        label: `Frame: ${display}`,
+        items: ["+X", "+Y", "+Z", "-X", "-Y", "-Z"].map((ax) => [`site:${s.name}:${ax}`, `${display}  ${ax}`]),
+      });
+    }
+  }
+  return groups;
+}
+
+function groupedSelect(value, groups, onChange) {
+  const select = document.createElement("select");
+  for (const g of groups) {
+    const og = document.createElement("optgroup");
+    og.label = g.label;
+    for (const [k, label] of g.items) {
+      const opt = element("option", "", [label]);
+      opt.value = k;
+      og.append(opt);
+    }
+    select.append(og);
+  }
+  select.value = value;
+  select.addEventListener("change", () => onChange(select.value));
+  return select;
+}
+
+function renderAxisControls() {
+  const root = $("axis-controls");
+  if (!root || !viewerScene) {
+    if (root) root.replaceChildren();
+    return;
+  }
+  const jMeta = jointMetaByName(viewerJoint);
+  const autoLabel = jMeta?.armSourceLabel ? `自动（${jMeta.armSourceLabel}）` : "自动连杆方向";
+  const armSelect = selectInput(viewerArmAxis, [
+    ["auto", autoLabel],
+    ["+X", "刚体局部 +X（投影到垂直平面）"],
+    ["+Y", "刚体局部 +Y（投影到垂直平面）"],
+    ["+Z", "刚体局部 +Z（投影到垂直平面）"],
+    ["-X", "刚体局部 -X（投影到垂直平面）"],
+    ["-Y", "刚体局部 -Y（投影到垂直平面）"],
+    ["-Z", "刚体局部 -Z（投影到垂直平面）"],
+  ], (val) => {
+    viewerArmAxis = val;
+    viewer?.setAxisSelection(viewerArmAxis, viewerRefAxis, viewerGoalDeg);
+  });
+
+  const groups = refAxisChoices();
+  const refSelect = groupedSelect(viewerRefAxis, groups, (val) => {
+    viewerRefAxis = val;
+    viewer?.setAxisSelection(viewerArmAxis, viewerRefAxis, viewerGoalDeg);
+  });
+
+  const goalInput = document.createElement("input");
+  goalInput.type = "number";
+  goalInput.id = "goal-angle-deg";
+  goalInput.step = "any";
+  goalInput.min = "-360";
+  goalInput.max = "360";
+  goalInput.value = fmtNum(viewerGoalDeg, 3);
+  goalInput.addEventListener("input", () => {
+    if (goalInput.value === "" || !Number.isFinite(goalInput.valueAsNumber)) return;
+    viewerGoalDeg = goalInput.valueAsNumber;
+    viewer?.setAxisSelection(viewerArmAxis, viewerRefAxis, viewerGoalDeg);
+  });
+
+  const quickRow = element("div", "step-row", [-90, 0, 30, 45, 90, 180].map((ang) =>
+    button((ang > 0 ? "+" : "") + ang + "°", () => {
+      viewerGoalDeg = ang;
+      goalInput.value = String(ang);
+      viewer?.setAxisSelection(viewerArmAxis, viewerRefAxis, viewerGoalDeg);
+    }, "small")));
+
+  const readout = element("div", "angle-readout");
+  readout.id = "angle-readout";
+  const body = element("div", "zero-body", [
+    field("随转轴旋转的轴线（橙色）", armSelect, "始终投影到垂直于关节转轴的平面内。"),
+    field("参考轴线（蓝色 · 只读高亮）", refSelect, "世界坐标轴或模型设计的 frame/site 轴线。"),
+    field("目标夹角 (°) — 绕当前关节正方向", goalInput),
+    quickRow,
+    readout,
+  ]);
+  root.replaceChildren(panel("旋转轴线夹角", [body]));
+  renderAngleReadout();
+}
+
+function renderAngleReadout() {
+  const box = $("angle-readout");
+  if (!box) return;
+  const m = viewerMeasure || viewer?.computeMeasurement();
+  if (!m || !m.valid) {
+    let msg = "请选择有效的旋转关节与参考轴线。";
+    if (m?.reason === "arm_parallel") msg = "所选刚体局部轴与关节转轴平行，请切换其他方向（如自动连杆方向）。";
+    else if (m?.reason === "ref_parallel") msg = "所选参考轴与关节转轴平行，无法在垂直平面内定义夹角，请换一条参考轴。";
+    box.replaceChildren(element("small", "muted", [msg]));
+    return;
+  }
+  const signedPhi = (m.phiDeg >= 0 ? "+" : "") + m.phiDeg.toFixed(3) + "°";
+  const signedGoal = (m.signedGoalDeg >= 0 ? "+" : "") + m.signedGoalDeg.toFixed(3) + "°";
+  const children = [
+    element("div", "angle-big", [
+      element("strong", "", [signedPhi]),
+      element("span", "", [`3D夹角 ${fmtDeg(m.angle3Deg, 2)}`]),
+    ]),
+    element("div", "align-box", [
+      element("span", "", [
+        `目标: ${signedGoal}` +
+        (m.refMoves
+          ? " · 注意：参考 frame 随该关节一起转动，请改选固定刚体上的 frame 或世界轴"
+          : ` · 需转动 ${-m.refDeltaDeg >= 0 ? "+" : ""}${(-m.refDeltaDeg).toFixed(3)}°（XML ref ${m.refDeltaDeg >= 0 ? "+" : ""}${m.refDeltaDeg.toFixed(3)}°）`),
+      ]),
+    ]),
+  ];
+  const meta = jointMetaByName(m.joint);
+  if (meta?.editable && !m.refMoves) {
+    const btnAlign = button(`应用到零位 (ref → ${signedGoal})`, () => {
+      setJointRef(m.joint, currentRefRad(m.joint) + m.refDeltaRad);
+    }, "small primary");
+    children.push(element("div", "align-actions", [btnAlign]));
+  }
+  box.replaceChildren(...children);
 }
 $("choose").addEventListener("click", () => $("archive").click());
 $("archive").addEventListener("change", (event) => {

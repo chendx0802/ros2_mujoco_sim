@@ -1,5 +1,5 @@
 # 模型配置文件路径，可用相对于本文件的路径，也可用绝对路径。
-model_config: config/nchexnb.yaml
+model_config: config/nb777.yaml
 
 # ROS 仿真启动时是否打开窗口。设为 false 时无窗口运行。
 viewer: true

@@ -212,6 +212,8 @@ class SimNode {
       }
       until_state -= timestep;
       until_imu -= timestep;
+      // SIGINT can shut down the context between the loop check and sleep.
+      if (!rclcpp::ok()) break;
       step_rate.sleep();
     }
   }

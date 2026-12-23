@@ -1,0 +1,9 @@
+{
+  "url": "https://cad.onshape.com/documents/bb2bb2969a97e63e7042e2fc/w/a1f475c8a1bd01f4d4154d98/e/17d78dbd6a5ec02022953b7f",
+  "robot_name": "nchex_180delta_2_2",
+  "output_format": "mujoco",
+  "merge_stls": false,
+  "simplify_stls": false,
+  "no_collision_meshes": false,
+  "max_stl_size": 1.0
+}
