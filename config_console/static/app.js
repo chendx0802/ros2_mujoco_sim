@@ -2,6 +2,7 @@
 
 const $ = (id) => document.getElementById(id);
 const modelName = (path) => path.split("/").at(-1).replace(/\.ya?ml$/i, "");
+const sceneName = (path) => path ? path.replace(/^scene\//, "").replace(/\.xml$/i, "") : "默认空地面";
 const motorFields = {
   max_rot_velocity_rad_s: "最大桨速 (rad/s)",
   motor_constant: "推力系数 kF",
@@ -37,6 +38,12 @@ let viewerGoalDeg = 0;
 let viewerMeasure = null;
 let solveInFlight = false;
 let solveQueued = false;
+// Startup scene & robot placement 3D preview state
+let scenePreviewHost = null;
+let scenePreviewViewer = null;
+let scenePreviewRobotCache = new Map();
+let scenePreviewWorldCache = new Map();
+let scenePreviewSyncSeq = 0;
 
 function element(tag, className = "", children = []) {
   const node = document.createElement(tag);
@@ -194,10 +201,176 @@ function inventoryView(inventory) {
   ]);
 }
 
+function createScenePreviewHost() {
+  if (scenePreviewHost) return scenePreviewHost;
+  const stage = element("div", "viewer-stage");
+  stage.setAttribute("aria-label", "启动场景与机型三维摆放预览");
+  const progress = element("div", "viewer-progress");
+  progress.hidden = true;
+  const badge = element("div", "viewer-badge", ["正在加载三维预览…"]);
+  const stageWrap = element("div", "scene-preview-stage-wrap", [stage, progress, badge]);
+
+  const viewButtons = [
+    ["iso", "等轴"],
+    ["top", "俯视 XY"],
+    ["side", "侧视 XZ"],
+    ["front", "正视 YZ"],
+    ["fit", "适配全览"],
+  ].map(([key, label]) => button(label, () => scenePreviewViewer?.setViewPreset(key), "small"));
+
+  const mkToggle = (label, prop, initial) => {
+    const btn = button(label, () => {
+      if (!scenePreviewViewer) return;
+      scenePreviewViewer[prop] = !scenePreviewViewer[prop];
+      btn.classList.toggle("active-toggle", scenePreviewViewer[prop]);
+      btn.setAttribute("aria-pressed", String(scenePreviewViewer[prop]));
+      scenePreviewViewer.requestRender();
+    }, "small" + (initial ? " active-toggle" : ""));
+    btn.setAttribute("aria-pressed", String(initial));
+    return btn;
+  };
+  const toggleGrid = mkToggle("地面网格", "showGrid", true);
+  const toggleAxes = mkToggle("坐标轴与标签", "showAxes", true);
+  const toggleDist = mkToggle("测距线", "showDistance", true);
+
+  const toolbar = element("div", "viewer-toolbar", [
+    element("div", "btn-group", viewButtons),
+    element("div", "viewer-toggles", [toggleGrid, toggleAxes, toggleDist]),
+  ]);
+
+  const legend = element("div", "viewer-legend", [
+    element("span", "", ["蓝标：导入/启动机型位置"]),
+    element("span", "", ["橙标：场景原点与姿态"]),
+    element("span", "", ["虚线：机身到场景中心距"]),
+    element("span", "legend-tip", ["左键旋转 · 右键/Shift平移 · 滚轮缩放"]),
+  ]);
+
+  const box = element("div", "scene-preview-box", [toolbar, stageWrap, legend]);
+  scenePreviewHost = { box, stage, progress, badge };
+  if (typeof window.ScenePlacementViewer === "function") {
+    scenePreviewViewer = new window.ScenePlacementViewer(stage, {
+      onProgress: (done, total) => {
+        if (!total || done >= total) {
+          progress.hidden = true;
+        } else {
+          progress.hidden = false;
+          progress.textContent = `加载模型网格 ${done}/${total}…`;
+        }
+      },
+    });
+  } else {
+    badge.textContent = "三维预览脚本未加载";
+    badge.className = "viewer-badge warn";
+  }
+  return scenePreviewHost;
+}
+
+function computeRobotPoseOverride(targetConfig) {
+  if (!saved || targetConfig !== saved.config) return null;
+  const bodyName = model?.body;
+  const orig = saved.inventory?.initialPoses?.[bodyName];
+  if (!orig || (!poseEdits.position_m && poseEdits.heading_deg === undefined)) return null;
+  const origPos = orig.position_m || [0, 0, 0];
+  const curPos = poseEdits.position_m || origPos;
+  const dPos = [
+    (Number.isFinite(curPos[0]) ? curPos[0] : origPos[0]) - origPos[0],
+    (Number.isFinite(curPos[1]) ? curPos[1] : origPos[1]) - origPos[1],
+    (Number.isFinite(curPos[2]) ? curPos[2] : origPos[2]) - origPos[2],
+  ];
+  let dYawRad = 0;
+  if (orig.heading_deg !== null && Number.isFinite(poseEdits.heading_deg)) {
+    dYawRad = ((poseEdits.heading_deg - orig.heading_deg) * Math.PI) / 180;
+  }
+  const hy = 0.5 * dYawRad;
+  return {
+    pivot: origPos,
+    deltaPos: dPos,
+    deltaYawQuat: [Math.cos(hy), 0, 0, Math.sin(hy)],
+  };
+}
+
+function updateScenePreviewBadge() {
+  if (!scenePreviewHost) return;
+  const ws = selector?.world_scene ?? {path: "", pos: [0, 0, 0], rpy_deg: [0, 0, 0]};
+  const pos = Array.isArray(ws.pos) && ws.pos.length === 3 ? ws.pos : [0, 0, 0];
+  const rpy = Array.isArray(ws.rpy_deg) && ws.rpy_deg.length === 3 ? ws.rpy_deg : [0, 0, 0];
+  const mLabel = selector?.model_config ? modelName(selector.model_config) : "—";
+  const fmt = (v) => (Number.isFinite(v) ? Number(v).toFixed(2) : "0.00");
+  const fmtDeg = (v) => (Number.isFinite(v) ? Number(v).toFixed(1) : "0.0");
+  if (ws.path) {
+    scenePreviewHost.badge.textContent =
+      `机型: ${mLabel} · 场景: ${sceneName(ws.path)} @ (${fmt(pos[0])}, ${fmt(pos[1])}, ${fmt(pos[2])})m · RPY (${fmtDeg(rpy[0])}°, ${fmtDeg(rpy[1])}°, ${fmtDeg(rpy[2])}°)`;
+    scenePreviewHost.badge.className = "viewer-badge ok";
+  } else {
+    scenePreviewHost.badge.textContent = `机型: ${mLabel} · 场景: 默认空地面（选择场景后实时显示相对摆放位置）`;
+    scenePreviewHost.badge.className = "viewer-badge";
+  }
+}
+
+async function syncScenePreview(forceReload = false) {
+  if (!scenePreviewViewer || !selector) return;
+  const seq = ++scenePreviewSyncSeq;
+  const cfg = selector.model_config;
+  const ws = selector.world_scene ?? {path: "", pos: [0, 0, 0], rpy_deg: [0, 0, 0]};
+  const wsPath = ws.path || "";
+  scenePreviewViewer.setWorldSceneTransform(ws.pos, ws.rpy_deg);
+  updateScenePreviewBadge();
+
+  try {
+    // 1) Load startup robot 3D scene
+    if (cfg) {
+      let robotData = !forceReload ? scenePreviewRobotCache.get(cfg) : null;
+      if (!robotData) {
+        robotData = await api("/api/viewer/scene?config=" + encodeURIComponent(cfg));
+        scenePreviewRobotCache.set(cfg, robotData);
+      }
+      if (seq !== scenePreviewSyncSeq) return;
+      scenePreviewViewer.setRobotScene(robotData, modelName(cfg), computeRobotPoseOverride(cfg));
+    }
+    // 2) Load selected world scene 3D geometry
+    if (wsPath) {
+      let worldData = !forceReload ? scenePreviewWorldCache.get(wsPath) : null;
+      if (!worldData) {
+        worldData = await api("/api/viewer/world_scene?path=" + encodeURIComponent(wsPath));
+        scenePreviewWorldCache.set(wsPath, worldData);
+      }
+      if (seq !== scenePreviewSyncSeq) return;
+      scenePreviewViewer.setWorldScene(worldData, sceneName(wsPath));
+    } else {
+      scenePreviewViewer.setWorldScene(null, "");
+    }
+    scenePreviewViewer.setWorldSceneTransform(ws.pos, ws.rpy_deg);
+    scenePreviewViewer.resize();
+    updateScenePreviewBadge();
+  } catch (err) {
+    if (seq !== scenePreviewSyncSeq) return;
+    if (scenePreviewHost) {
+      scenePreviewHost.badge.textContent = "预览加载失败：" + err.message;
+      scenePreviewHost.badge.className = "viewer-badge warn";
+    }
+  }
+}
+
+function ensureWorldScene() {
+  selector.world_scene ??= {path: "", pos: [0, 0, 0], rpy_deg: [0, 0, 0]};
+  if (!Array.isArray(selector.world_scene.pos) || selector.world_scene.pos.length !== 3) {
+    selector.world_scene.pos = [0, 0, 0];
+  }
+  if (!Array.isArray(selector.world_scene.rpy_deg) || selector.world_scene.rpy_deg.length !== 3) {
+    selector.world_scene.rpy_deg = [0, 0, 0];
+  }
+  if (typeof selector.world_scene.path !== "string") {
+    selector.world_scene.path = "";
+  }
+  return selector.world_scene;
+}
+
 function renderGeneral() {
   const savedActive = saved.selector.model_config;
+  const savedScene = saved.selector.world_scene?.path || "";
   $("active-model").textContent = modelName(savedActive);
   $("side-config").textContent = savedActive;
+  if ($("active-scene")) $("active-scene").textContent = sceneName(savedScene);
   const main = $("general");
   const contents = [];
   if (saved.config === savedActive) {
@@ -205,7 +378,10 @@ function renderGeneral() {
     if (missing) contents.push(missing);
   }
   const select = selectInput(selector.model_config, saved.models.map((item) => [item, modelName(item)]),
-    (value) => setValue(selector, "model_config", value));
+    (value) => {
+      setValue(selector, "model_config", value);
+      syncScenePreview();
+    });
   contents.push(panel("启动配置", [element("div", "fields", [
     field("启动机型", select, selector.model_config),
     field("仿真窗口", checkbox("启动时打开窗口", selector.viewer,
@@ -219,14 +395,72 @@ function renderGeneral() {
       setValue(selector.ros_topics, "actuator_cmd", value.trim());
     }, {hint: "/robot_sim/actuator_cmd"}), "留空使用 /robot_sim/actuator_cmd", true),
   ])]));
+
+  const ws = selector.world_scene ?? {path: "", pos: [0, 0, 0], rpy_deg: [0, 0, 0]};
+  const wsPos = Array.isArray(ws.pos) && ws.pos.length === 3 ? ws.pos : [0, 0, 0];
+  const wsRpy = Array.isArray(ws.rpy_deg) && ws.rpy_deg.length === 3 ? ws.rpy_deg : [0, 0, 0];
+  const worldScenes = saved.worldScenes ?? [];
+  const selectedMeta = worldScenes.find((item) => item.path === (ws.path || ""));
+  const sceneSelect = selectInput(
+    ws.path || "",
+    worldScenes.map((item) => [item.path, item.label + " (" + item.path + ")"]),
+    (value) => {
+      const target = ensureWorldScene();
+      target.path = value;
+      dirty = true;
+      renderGeneral();
+      status();
+    },
+    "无（仅默认空地面）",
+  );
+  let sceneHelp = "自动扫描 rotors_mujoco/scene/ 下的 .xml 场景文件。";
+  if (selectedMeta?.error) {
+    sceneHelp = "XML 警告：" + selectedMeta.error;
+  } else if (selectedMeta?.sites?.length) {
+    sceneHelp = "自动发布场景参考点：" + selectedMeta.sites.map((s) => "/robot_sim/scene/" + s + "/pose").join("、");
+  }
+  const updateVec = (key, idx, value) => {
+    const target = ensureWorldScene();
+    target[key] = [...target[key]];
+    target[key][idx] = value;
+    dirty = true;
+    status();
+    if (scenePreviewViewer) {
+      scenePreviewViewer.setWorldSceneTransform(target.pos, target.rpy_deg);
+      updateScenePreviewBadge();
+    }
+  };
+  const resetPoseBtn = button("归零摆放位姿", () => {
+    const target = ensureWorldScene();
+    target.pos = [0, 0, 0];
+    target.rpy_deg = [0, 0, 0];
+    dirty = true;
+    renderGeneral();
+    status();
+  }, "small quiet");
+  const previewHost = createScenePreviewHost();
+  contents.push(panel("启动场景与摆放", [
+    element("div", "fields three", [
+      field("启动场景", sceneSelect, sceneHelp, true),
+      field("位置 X (m)", textInput(wsPos[0], (value) => updateVec("pos", 0, value), {number: true, hint: "0"}), "世界系东向 +X"),
+      field("位置 Y (m)", textInput(wsPos[1], (value) => updateVec("pos", 1, value), {number: true, hint: "0"}), "世界系北向 +Y"),
+      field("位置 Z (m)", textInput(wsPos[2], (value) => updateVec("pos", 2, value), {number: true, hint: "0"}), "世界系竖直 +Z"),
+      field("滚转 Roll (°)", textInput(wsRpy[0], (value) => updateVec("rpy_deg", 0, value), {number: true, hint: "0"}), "绕 X 轴 (ZYX)"),
+      field("俯仰 Pitch (°)", textInput(wsRpy[1], (value) => updateVec("rpy_deg", 1, value), {number: true, hint: "0"}), "绕 Y 轴 (ZYX)"),
+      field("偏航 Yaw (°)", textInput(wsRpy[2], (value) => updateVec("rpy_deg", 2, value), {number: true, hint: "0"}), "绕 Z 轴 (ZYX)"),
+    ]),
+    previewHost.box,
+  ], resetPoseBtn));
+
   if (!draft) {
-    contents.push(panel("当前编辑的场景", [element("div", "fields", [
-      field("场景文件", textInput(saved.scene), "在机型参数页切换要编辑的模型。"),
+    contents.push(panel("当前编辑的机型场景", [element("div", "fields", [
+      field("机型场景文件", textInput(saved.scene), "在机型参数页切换要编辑的模型。"),
       field("仿真步长 (s)", textInput(timestep, (value) => { timestep = value; dirty = true; status(); },
         {number: true})),
     ])]));
   }
   main.replaceChildren(...contents);
+  syncScenePreview();
 }
 
 function motorInputs(target, fallback, onChange) {
@@ -488,6 +722,8 @@ function useState(state) {
   dirty = false;
   $("connection").textContent = "已连接本地工程";
   $("connection").dataset.ready = "true";
+  scenePreviewRobotCache.clear();
+  scenePreviewWorldCache.clear();
   renderGeneral();
   renderVehicle();
   renderUpload();

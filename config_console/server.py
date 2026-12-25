@@ -530,6 +530,51 @@ def inspect_model(scene_path):
     defaults = site_defaults(root)
     gdefaults = geom_defaults(root)
 
+    def collect_geoms(container, child_class):
+        geoms = []
+        for sub in container.findall("geom"):
+            cls = sub.get("class") or child_class
+            attrs = gdefaults.get(cls, {}).copy()
+            attrs.update(sub.attrib)
+            gtype = attrs.get("type", "sphere")
+            if gtype == "plane":
+                continue
+            group = attrs.get("group", "0")
+            if cls == "collision" or group == "3":
+                continue
+            rgba = [0.68, 0.72, 0.74, 1.0]
+            if "rgba" in attrs:
+                try:
+                    rv = [float(x) for x in attrs["rgba"].split()]
+                    if len(rv) == 4:
+                        rgba = rv
+                except ValueError:
+                    pass
+            elif attrs.get("material") in materials:
+                rgba = materials[attrs["material"]]
+            gpos = list(xml_vector(attrs.get("pos", "0 0 0"), 3))
+            gquat = list(xml_orientation(attrs, settings))
+            entry = {
+                "name": attrs.get("name", ""),
+                "type": gtype,
+                "pos": gpos,
+                "quat": gquat,
+                "rgba": rgba,
+            }
+            if gtype == "mesh" and attrs.get("mesh"):
+                mname = attrs["mesh"]
+                if mname in meshes:
+                    entry["meshName"] = mname
+                    entry["scale"] = meshes[mname]["scale"]
+                    geoms.append(entry)
+            elif gtype in ("box", "sphere", "cylinder", "capsule") and attrs.get("size"):
+                try:
+                    entry["size"] = [float(x) for x in attrs["size"].split()]
+                    geoms.append(entry)
+                except ValueError:
+                    pass
+        return geoms
+
     def bodies(node, body=(), chain=(), parent_name="world", inherited_class="main"):
         for child in node:
             if child.tag == "body":
@@ -537,48 +582,7 @@ def inspect_model(scene_path):
                 child_class = child.get("childclass") or inherited_class
                 local_pos = list(xml_vector(child.get("pos", "0 0 0"), 3))
                 local_quat = list(xml_orientation(child.attrib, settings))
-                geoms = []
-                for sub in child.findall("geom"):
-                    cls = sub.get("class") or child_class
-                    attrs = gdefaults.get(cls, {}).copy()
-                    attrs.update(sub.attrib)
-                    gtype = attrs.get("type", "sphere")
-                    if gtype == "plane":
-                        continue
-                    group = attrs.get("group", "0")
-                    if cls == "collision" or group == "3":
-                        continue
-                    rgba = [0.68, 0.72, 0.74, 1.0]
-                    if "rgba" in attrs:
-                        try:
-                            rv = [float(x) for x in attrs["rgba"].split()]
-                            if len(rv) == 4:
-                                rgba = rv
-                        except ValueError:
-                            pass
-                    elif attrs.get("material") in materials:
-                        rgba = materials[attrs["material"]]
-                    gpos = list(xml_vector(attrs.get("pos", "0 0 0"), 3))
-                    gquat = list(xml_orientation(attrs, settings))
-                    entry = {
-                        "name": attrs.get("name", ""),
-                        "type": gtype,
-                        "pos": gpos,
-                        "quat": gquat,
-                        "rgba": rgba,
-                    }
-                    if gtype == "mesh" and attrs.get("mesh"):
-                        mname = attrs["mesh"]
-                        if mname in meshes:
-                            entry["meshName"] = mname
-                            entry["scale"] = meshes[mname]["scale"]
-                            geoms.append(entry)
-                    elif gtype in ("box", "sphere", "cylinder", "capsule") and attrs.get("size"):
-                        try:
-                            entry["size"] = [float(x) for x in attrs["size"].split()]
-                            geoms.append(entry)
-                        except ValueError:
-                            pass
+                geoms = collect_geoms(child, child_class)
                 scene_bodies.append({
                     "name": bname,
                     "parent": parent_name,
@@ -636,6 +640,15 @@ def inspect_model(scene_path):
                     initial_poses[name] = pose
 
     for world in root.findall("worldbody"):
+        world_geoms = collect_geoms(world, "main")
+        if world_geoms:
+            scene_bodies.append({
+                "name": "world",
+                "parent": "world",
+                "localPos": [0.0, 0.0, 0.0],
+                "localQuat": [1.0, 0.0, 0.0, 0.0],
+                "geoms": world_geoms,
+            })
         bodies(world)
     for eq in root.findall("equality/*"):
         equality_items.append({
@@ -837,6 +850,8 @@ class Project:
         self.root = root.resolve()
         self.config_dir = within(self.root, self.root / "config")
         self.model_dir = within(self.root, self.root / "model")
+        self.scene_dir = within(self.root, self.root / "scene")
+        self.scene_dir.mkdir(exist_ok=True)
         self.selector_path = within(self.root, self.root / "model.yaml")
         self.temp = temp
         self.uploads = {}
@@ -854,11 +869,42 @@ class Project:
               "请选择机型 YAML 文件。")
         return path
 
+    def world_scene_path(self, name):
+        check(isinstance(name, str) and name, "请选择外部场景文件。")
+        path = within(self.scene_dir, self.root / name)
+        check(path.suffix.lower() == ".xml", "外部场景必须是 .xml 文件。")
+        return path
+
+    def world_scenes(self):
+        if not self.scene_dir.is_dir():
+            return []
+        items = []
+        for path in sorted(self.scene_dir.rglob("*.xml")):
+            if not path.is_file():
+                continue
+            rel_in_scene = path.relative_to(self.scene_dir)
+            if any(part.startswith(".") for part in rel_in_scene.parts):
+                continue
+            rel = path.relative_to(self.root).as_posix()
+            label = rel_in_scene.with_suffix("").as_posix()
+            sites = []
+            parse_error = ""
+            try:
+                tree = xml_tree(path.read_bytes(), rel)
+                for node in tree.iter("site"):
+                    sname = node.get("name")
+                    if sname and re.fullmatch(r"[A-Za-z0-9_]+", sname) and sname not in sites:
+                        sites.append(sname)
+            except (Invalid, OSError) as err:
+                parse_error = str(err)
+            items.append({"path": rel, "label": label, "sites": sites, "error": parse_error})
+        return items
+
     def selector(self):
         return read_yaml(self.selector_path)
 
     def selector_update(self, data, extra_configs=()):
-        mapping(data, ("model_config", "viewer", "publish_rate", "imu_publish_rate", "ros_topics"), "启动配置")
+        mapping(data, ("model_config", "viewer", "publish_rate", "imu_publish_rate", "ros_topics", "world_scene"), "启动配置")
         config = self.config_path(data.get("model_config"))
         check(config.is_file() or config in extra_configs, "所选启动机型 YAML 不存在。")
         check(type(data.get("viewer", False)) is bool, "窗口设置必须是开或关。")
@@ -872,6 +918,22 @@ class Project:
                 check(isinstance(topic, str) and (not topic.strip() or
                       bool(re.fullmatch(r"/?[A-Za-z_][A-Za-z0-9_]*(?:/[A-Za-z_][A-Za-z0-9_]*)*", topic))),
                       "请输入有效的 ROS2 指令话题。")
+        if data.get("world_scene") is not None:
+            ws = mapping(data["world_scene"], ("path", "pos", "rpy_deg"), "启动场景")
+            ws_path = ws.get("path", "")
+            check(isinstance(ws_path, str), "启动场景路径必须是字符串。")
+            ws_path = ws_path.strip()
+            if ws_path:
+                resolved = self.world_scene_path(ws_path)
+                check(resolved.is_file(), f"所选启动场景不存在：{ws_path}")
+                ws["path"] = resolved.relative_to(self.root).as_posix()
+            else:
+                ws["path"] = ""
+            for key, label in (("pos", "场景摆放位置"), ("rpy_deg", "场景摆放姿态")):
+                if key in ws and ws[key] is not None:
+                    vec = entries(ws[key], label)
+                    check(len(vec) == 3, f"{label}需要包含 3 个数值。")
+                    ws[key] = [float(finite_number(val, label)) for val in vec]
         return data
 
     def load(self, name):
@@ -895,6 +957,7 @@ class Project:
             "selector": selector, "selectorRevision": revision(selector_data),
             "config": path.relative_to(self.root).as_posix(),
             "models": sorted(item.relative_to(self.root).as_posix() for item in options),
+            "worldScenes": self.world_scenes(),
             "vehicle": vehicle, "scene": scene.relative_to(self.root).as_posix(),
             "inventory": public_inventory(inventory), "modelRevision": revision(data, *xml.values()),
             "motorDefaults": MOTOR_DEFAULTS,
@@ -1126,6 +1189,64 @@ class Project:
         buf, _, _ = self.geom_cache.get_mesh_binary(meshes[mesh_name]["path"], quality=quality)
         return buf
 
+    def world_scene_viewer(self, scene_rel):
+        scene_path = self.world_scene_path(scene_rel)
+        check(scene_path.is_file(), f"场景文件不存在：{scene_rel}")
+        inventory, _ = inspect_model(scene_path)
+        graph = inventory["sceneGraph"]
+        world_poses = {"world": ((0.0, 0.0, 0.0), IDENTITY_QUAT)}
+        bodies_out = []
+        for body in graph["bodies"]:
+            bname = body["name"]
+            if bname == "world":
+                bpos, bquat = (0.0, 0.0, 0.0), IDENTITY_QUAT
+            else:
+                ppos, pquat = world_poses.get(body["parent"], ((0.0, 0.0, 0.0), IDENTITY_QUAT))
+                off = rotated_vector(pquat, tuple(body["localPos"]))
+                bpos = tuple(a + b for a, b in zip(ppos, off))
+                bquat = normalized(quat_product(pquat, tuple(body["localQuat"])))
+                world_poses[bname] = (bpos, bquat)
+            bodies_out.append({
+                "name": bname,
+                "parent": body["parent"],
+                "scenePos": list(bpos),
+                "sceneQuat": list(bquat),
+                "geoms": body["geoms"],
+            })
+        sites_out = []
+        for site in graph["sites"]:
+            bpos, bquat = world_poses.get(site["body"], ((0.0, 0.0, 0.0), IDENTITY_QUAT))
+            spos = tuple(a + b for a, b in zip(bpos, rotated_vector(bquat, tuple(site["localPos"]))))
+            squat = normalized(quat_product(bquat, tuple(site["localQuat"])))
+            sites_out.append({
+                "name": site["name"],
+                "body": site["body"],
+                "scenePos": list(spos),
+                "sceneQuat": list(squat),
+            })
+        mesh_catalog = {
+            name: {"file": meta["file"], "scale": meta["scale"]}
+            for name, meta in graph["meshes"].items()
+        }
+        return {
+            "path": scene_path.relative_to(self.root).as_posix(),
+            "bodies": bodies_out,
+            "sites": sites_out,
+            "meshes": mesh_catalog,
+            "missing": inventory["missing"],
+        }
+
+    def world_scene_mesh(self, scene_rel, mesh_name, quality="preview"):
+        check(isinstance(mesh_name, str) and mesh_name, "缺少网格名称。")
+        quality = "full" if quality == "full" else "preview"
+        scene_path = self.world_scene_path(scene_rel)
+        check(scene_path.is_file(), f"场景文件不存在：{scene_rel}")
+        inventory, _ = inspect_model(scene_path)
+        meshes = inventory["sceneGraph"]["meshes"]
+        check(mesh_name in meshes, f"场景中不存在网格 {mesh_name}。")
+        buf, _, _ = self.geom_cache.get_mesh_binary(meshes[mesh_name]["path"], quality=quality)
+        return buf
+
     def _validate_angle_map(self, raw, joints, label):
         if not raw:
             return {}
@@ -1321,6 +1442,18 @@ class Handler(BaseHTTPRequestHandler):
                     quality = query.get("quality", ["preview"])[0]
                     with project.lock:
                         buf = project.viewer_mesh(cfg, mesh, quality)
+                    return self.reply(200, buf, "application/octet-stream", cache_control="private, max-age=3600")
+                if url.path == "/api/viewer/world_scene":
+                    query = parse_qs(url.query)
+                    with project.lock:
+                        return self.json(project.world_scene_viewer(query.get("path", [None])[0]))
+                if url.path == "/api/viewer/world_scene_mesh":
+                    query = parse_qs(url.query)
+                    spath = query.get("path", [None])[0]
+                    mesh = query.get("mesh", [None])[0]
+                    quality = query.get("quality", ["preview"])[0]
+                    with project.lock:
+                        buf = project.world_scene_mesh(spath, mesh, quality)
                     return self.reply(200, buf, "application/octet-stream", cache_control="private, max-age=3600")
             else:
                 check(self.headers.get("Origin") in (None, f"http://{host}")

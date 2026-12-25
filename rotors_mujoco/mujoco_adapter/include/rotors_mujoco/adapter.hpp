@@ -4,6 +4,7 @@
 
 #include "rotors/motor_model.hpp"
 
+#include <array>
 #include <filesystem>
 #include <memory>
 #include <string>
@@ -31,6 +32,12 @@ struct FrameConfig {
   std::string site;
 };
 
+struct WorldSceneConfig {
+  std::filesystem::path path;                   // Empty means no external environment scene.
+  std::array<double, 3> pos{0.0, 0.0, 0.0};     // World ENU position (m).
+  std::array<double, 3> rpy_deg{0.0, 0.0, 0.0}; // World ZYX Euler angles (roll, pitch, yaw) in deg.
+};
+
 struct VehicleConfig {
   std::filesystem::path scene;
   std::string body;  // MJCF site defining the vehicle frame.
@@ -38,6 +45,7 @@ struct VehicleConfig {
   std::vector<JointActuatorConfig> joint_actuators;
   bool viewer = false;  // Set by the top-level model selector.
   std::vector<FrameConfig> frames;
+  WorldSceneConfig world_scene;
   std::string actuator_cmd_topic = "/robot_sim/actuator_cmd";
   double publish_rate = 100.0;
   double imu_publish_rate = 400.0;
@@ -49,6 +57,7 @@ VehicleConfig read_config();  // Loads the project model.yaml.
 
 enum class ModelMode { Full, RotorBench, FullWithImu };
 inline constexpr char kBodyAccelerometerName[] = "rotors_mujoco_body_accel";
+inline constexpr char kWorldScenePrefix[] = "env_";
 using ModelPtr = std::unique_ptr<mjModel, decltype(&mj_deleteModel)>;
 
 // Configures rotor velocity servos and, in both full modes, joint torque actuators.

@@ -153,6 +153,25 @@ class SimNode {
       frame_publishers_.push_back({
           site_id, node.create_publisher<PoseStamped>("frames/" + frame.name + "/pose", 1), PoseStamped{}});
     }
+    if (!config.world_scene.path.empty()) {
+      const std::string prefix(rotors_mujoco::kWorldScenePrefix);
+      constexpr auto topic_chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_";
+      for (int site_id = 0; site_id < model_->nsite; ++site_id) {
+        const char* raw_name = mj_id2name(model_.get(), mjOBJ_SITE, site_id);
+        if (!raw_name) continue;
+        std::string site_name(raw_name);
+        if (site_name.rfind(prefix, 0) != 0) continue;
+        std::string topic_seg = site_name.substr(prefix.size());
+        if (topic_seg.empty() || topic_seg.find_first_not_of(topic_chars) != std::string::npos) continue;
+        frame_publishers_.push_back({
+            site_id, node.create_publisher<PoseStamped>("scene/" + topic_seg + "/pose", 1), PoseStamped{}});
+      }
+      RCLCPP_INFO(node_.get_logger(),
+                  "Attached world_scene '%s' at pos=[%.3f, %.3f, %.3f] m, rpy=[%.2f, %.2f, %.2f] deg",
+                  config.world_scene.path.c_str(),
+                  config.world_scene.pos[0], config.world_scene.pos[1], config.world_scene.pos[2],
+                  config.world_scene.rpy_deg[0], config.world_scene.rpy_deg[1], config.world_scene.rpy_deg[2]);
+    }
     joint_state_.position.resize(state_joint_ids_.size());
     joint_state_.velocity.resize(state_joint_ids_.size());
 

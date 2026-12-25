@@ -119,6 +119,20 @@ void read_frames(const YAML::Node& entries, std::vector<FrameConfig>& frames) {
   }
 }
 
+std::array<double, 3> read_vec3(const YAML::Node& node, const char* label) {
+  if (!node.IsSequence() || node.size() != 3) {
+    throw std::runtime_error(std::string(label) + " must be a 3-element sequence");
+  }
+  std::array<double, 3> values{};
+  for (std::size_t i = 0; i < 3; ++i) {
+    values[i] = node[i].as<double>();
+    if (!std::isfinite(values[i])) {
+      throw std::runtime_error(std::string(label) + " must contain finite numbers");
+    }
+  }
+  return values;
+}
+
 }  // namespace
 
 void detail::validate_config(const VehicleConfig& config) {
@@ -202,6 +216,16 @@ void detail::validate_config(const VehicleConfig& config) {
                                "and positive when ki is enabled");
     }
   }
+  for (double value : config.world_scene.pos) {
+    if (!std::isfinite(value)) {
+      throw std::runtime_error("world_scene.pos must contain finite numbers");
+    }
+  }
+  for (double value : config.world_scene.rpy_deg) {
+    if (!std::isfinite(value)) {
+      throw std::runtime_error("world_scene.rpy_deg must contain finite numbers");
+    }
+  }
 }
 
 VehicleConfig read_config(const std::filesystem::path& path) {
@@ -210,7 +234,7 @@ VehicleConfig read_config(const std::filesystem::path& path) {
     VehicleConfig config;
     auto root = YAML::LoadFile(path.string());
     if (root.IsMap() && std::as_const(root)["model_config"]) {
-      check_keys(root, {"model_config", "viewer", "ros_topics", "publish_rate", "imu_publish_rate"});
+      check_keys(root, {"model_config", "viewer", "ros_topics", "publish_rate", "imu_publish_rate", "world_scene"});
       const auto selected = std::as_const(root)["model_config"];
       if (!selected.IsScalar() || selected.Scalar().empty()) {
         throw std::runtime_error("model_config must be a nonempty path to a vehicle YAML file");
@@ -234,6 +258,25 @@ VehicleConfig read_config(const std::filesystem::path& path) {
           if (name.find_first_not_of(" \t\r\n") != std::string::npos) {
             config.actuator_cmd_topic = name;
           }
+        }
+      }
+      if (const auto ws = std::as_const(root)["world_scene"]; ws && !ws.IsNull()) {
+        check_keys(ws, {"path", "pos", "rpy_deg"});
+        if (const auto ws_path = ws["path"]; ws_path && !ws_path.IsNull()) {
+          if (!ws_path.IsScalar()) {
+            throw std::runtime_error("world_scene.path must be a file path");
+          }
+          const auto& raw = ws_path.Scalar();
+          if (raw.find_first_not_of(" \t\r\n") != std::string::npos) {
+            config.world_scene.path =
+                (std::filesystem::absolute(path).parent_path() / raw).lexically_normal();
+          }
+        }
+        if (const auto pos = ws["pos"]; pos && !pos.IsNull()) {
+          config.world_scene.pos = read_vec3(pos, "world_scene.pos");
+        }
+        if (const auto rpy = ws["rpy_deg"]; rpy && !rpy.IsNull()) {
+          config.world_scene.rpy_deg = read_vec3(rpy, "world_scene.rpy_deg");
         }
       }
       model_path = (std::filesystem::absolute(path).parent_path() / selected.Scalar()).lexically_normal();

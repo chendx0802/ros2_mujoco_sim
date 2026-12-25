@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  可写字黑板主场景示例（放置于 rotors_mujoco/scene/）
+  局部坐标约定：
+    - 原点 (0, 0, 0) 位于黑板正面的书写表面中心；
+    - 局部 -X 为书写面外法线（当 pos=[1.5, 0, 1.0], rpy_deg=[0, 0, 0] 时，正对朝东 +X 飞来的无人机）；
+    - 局部 Y 为黑板水平宽度（1.20 m，范围 [-0.60, +0.60] m）；
+    - 局部 Z 为黑板竖直高度（0.90 m，范围 [-0.45, +0.45] m）。
+-->
+<mujoco model="blackboard_scene">
+  <asset>
+    <material name="chalkboard_surface" rgba="0.11 0.24 0.17 1" specular="0.12" shininess="0.15"/>
+    <material name="chalkboard_frame" rgba="0.58 0.42 0.24 1" specular="0.2" shininess="0.2"/>
+    <material name="chalkboard_stand" rgba="0.28 0.30 0.34 1" specular="0.3" shininess="0.3"/>
+  </asset>
+
+  <worldbody>
+    <body name="blackboard" pos="0 0 0">
+      <!-- 书写面板：厚度 0.02 m，中心在 x=+0.01 m，使正面严格位于局部 x=0 -->
+      <geom name="writing_surface" type="box" pos="0.01 0 0" size="0.01 0.60 0.45"
+            material="chalkboard_surface" friction="0.35 0.005 0.0001"
+            solref="0.004 1" solimp="0.9 0.95 0.001"/>
+
+      <!-- 四周边框（略凸出于背面，不挡住正面书写平面） -->
+      <geom name="frame_top" type="box" pos="0.012 0 0.465" size="0.014 0.63 0.015"
+            material="chalkboard_frame" contype="0" conaffinity="0"/>
+      <geom name="frame_bottom" type="box" pos="0.012 0 -0.465" size="0.014 0.63 0.015"
+            material="chalkboard_frame" contype="0" conaffinity="0"/>
+      <geom name="frame_left" type="box" pos="0.012 0.615 0" size="0.014 0.015 0.45"
+            material="chalkboard_frame" contype="0" conaffinity="0"/>
+      <geom name="frame_right" type="box" pos="0.012 -0.615 0" size="0.014 0.015 0.45"
+            material="chalkboard_frame" contype="0" conaffinity="0"/>
+
+      <!-- 背面立柱示意（纯视觉） -->
+      <geom name="stand_left" type="cylinder" pos="0.035 0.45 -0.45" size="0.018 0.55"
+            material="chalkboard_stand" contype="0" conaffinity="0"/>
+      <geom name="stand_right" type="cylinder" pos="0.035 -0.45 -0.45" size="0.018 0.55"
+            material="chalkboard_stand" contype="0" conaffinity="0"/>
+
+      <!-- 书写面中心参考点：ROS2 节点自动发布为 /robot_sim/scene/board_center/pose -->
+      <site name="board_center" pos="0 0 0" size="0.010" rgba="1 0.85 0.1 0.9"/>
+    </body>
+  </worldbody>
+</mujoco>

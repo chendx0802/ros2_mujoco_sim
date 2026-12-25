@@ -11,3 +11,15 @@ imu_publish_rate: 500.0   # IMU 和 SITL 同步反馈
 # 指令订阅话题留空时，接收桥接发布到 /robot_sim/actuator_cmd 的指令。
 ros_topics:
   actuator_cmd: ""
+
+# 外部启动场景（位于 rotors_mujoco/scene/）。path 留空表示仅使用机型默认空地面。
+world_scene:
+  path: scene/blackboard.xml
+  pos:
+  - 1.5
+  - 0.0
+  - 1.0
+  rpy_deg:
+  - 0.0
+  - 0.0
+  - 0.0

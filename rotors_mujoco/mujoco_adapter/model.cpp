@@ -2,6 +2,7 @@
 
 #include "config.hpp"
 
+#include <cmath>
 #include <stdexcept>
 #include <unordered_set>
 
@@ -81,6 +82,60 @@ void add_body_accelerometer(mjSpec& spec, const std::string& site_name) {
   mjs_setString(sensor->objname, site_name.c_str());
 }
 
+void quat_from_zyx_deg(const std::array<double, 3>& rpy_deg, double out[4]) {
+  constexpr double kDegToRad = 3.14159265358979323846 / 180.0;
+  const double hr = 0.5 * rpy_deg[0] * kDegToRad;
+  const double hp = 0.5 * rpy_deg[1] * kDegToRad;
+  const double hy = 0.5 * rpy_deg[2] * kDegToRad;
+  const double cr = std::cos(hr), sr = std::sin(hr);
+  const double cp = std::cos(hp), sp = std::sin(hp);
+  const double cy = std::cos(hy), sy = std::sin(hy);
+  const double w = cr * cp * cy + sr * sp * sy;
+  const double x = sr * cp * cy - cr * sp * sy;
+  const double y = cr * sp * cy + sr * cp * sy;
+  const double z = cr * cp * sy - sr * sp * cy;
+  const double norm = std::sqrt(w * w + x * x + y * y + z * z);
+  if (norm > 0.0) {
+    out[0] = w / norm;
+    out[1] = x / norm;
+    out[2] = y / norm;
+    out[3] = z / norm;
+  } else {
+    out[0] = 1.0;
+    out[1] = out[2] = out[3] = 0.0;
+  }
+}
+
+void attach_world_scene(mjSpec& spec, const WorldSceneConfig& world_scene) {
+  if (world_scene.path.empty()) {
+    return;
+  }
+  const auto env_path = world_scene.path.string();
+  char error[1024]{};
+  std::unique_ptr<mjSpec, decltype(&mj_deleteSpec)> env_spec(
+      mj_parseXML(env_path.c_str(), nullptr, error, sizeof(error)), mj_deleteSpec);
+  if (!env_spec) {
+    throw std::runtime_error(env_path + ": " + error);
+  }
+  auto* world = mjs_findBody(&spec, "world");
+  if (!world) {
+    throw std::runtime_error("Could not find world body when attaching scene: " + env_path);
+  }
+  auto* frame = mjs_addFrame(world, nullptr);
+  if (!frame) {
+    throw std::runtime_error("Could not create frame for world scene: " + env_path);
+  }
+  for (int i = 0; i < 3; ++i) {
+    frame->pos[i] = world_scene.pos[i];
+  }
+  quat_from_zyx_deg(world_scene.rpy_deg, frame->quat);
+  if (!mjs_attach(frame->element, env_spec->element, kWorldScenePrefix, "")) {
+    const char* attach_error = mjs_getError(&spec);
+    throw std::runtime_error(env_path + ": failed to attach world scene" +
+                             (attach_error && *attach_error ? std::string(": ") + attach_error : ""));
+  }
+}
+
 void prepare_bench(mjSpec& spec, const VehicleConfig& config) {
   std::unordered_set<std::string> joint_names, actuator_names;
   for (const auto& rotor : config.rotors) {
@@ -135,6 +190,7 @@ ModelPtr load_model(const VehicleConfig& config, ModelMode mode) {
     if (mode == ModelMode::FullWithImu) {
       add_body_accelerometer(*spec, config.body);
     }
+    attach_world_scene(*spec, config.world_scene);
   }
   ModelPtr model(mj_compile(spec.get(), nullptr), mj_deleteModel);
   if (!model) {
